@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ngân hàng câu hỏi trắc nghiệm GDQP-AN (150 câu)</title>
+  <title>Ngân hàng câu hỏi trắc nghiệm GDQP-AN (223 câu)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,7 +38,7 @@
             GDQP-AN Interactive Bank
           </h1>
           <p class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-            <span>150 câu hỏi • HP1 (80 câu) &amp; HP2 (70 câu)</span>
+            <span>223 câu hỏi • HP1 (80) • HP2 (70) • PDL (73)</span>
             <span class="hidden sm:inline text-slate-300">•</span>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-[11px]">
               Tạo bởi Do Nhat Hoang
@@ -119,14 +119,15 @@
           <div>
             <label class="block text-xs font-medium text-slate-600 mb-1">Học phần</label>
             <select id="filterPart" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-              <option value="ALL">Tất cả (150 câu)</option>
+              <option value="ALL">Tất cả (223 câu)</option>
               <option value="HP1">HP1 - Đường lối QP&amp;AN (80 câu)</option>
               <option value="HP2">HP2 - Công tác QP&amp;AN (70 câu)</option>
+              <option value="PDL">PDL - Chuyên đề tham khảo (73 câu)</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Bài học</label>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Bài học / Chuyên đề</label>
             <select id="filterLesson" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
               <option value="ALL">Tất cả các bài</option>
             </select>
@@ -216,7 +217,8 @@
                 <option value="40" selected>40 câu</option>
                 <option value="60">60 câu</option>
                 <option value="80">80 câu</option>
-                <option value="150">Tất cả (150 câu)</option>
+                <option value="150">150 câu</option>
+                <option value="223">Tất cả (223 câu)</option>
               </select>
             </div>
             <div>
@@ -270,7 +272,7 @@
             <div>
               <h2 class="text-base sm:text-lg font-bold text-slate-900">Tra cứu nhanh &amp; Chỉnh sửa Key đáp án</h2>
               <p class="text-xs sm:text-sm text-slate-500">
-                Tìm theo từ khóa hoặc số câu (VD: <code class="px-1 bg-slate-100 rounded">HP1-1</code>, <code class="px-1 bg-slate-100 rounded">HP2-32</code>). Key đáp án được lưu tự động vào localStorage.
+                Tìm theo từ khóa hoặc số câu (VD: <code class="px-1 bg-slate-100 rounded">HP1-1</code>, <code class="px-1 bg-slate-100 rounded">PDL-C1-1</code>). Key đáp án được lưu tự động vào localStorage.
               </p>
             </div>
             <button id="btnClearCustomKeys" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 hover:bg-slate-50">
@@ -290,7 +292,7 @@
   <footer class="mt-auto border-t border-slate-200 bg-white/90">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
-        Ngân hàng câu hỏi trắc nghiệm <span class="font-semibold text-slate-700">GDQP-AN</span> (HP1 &amp; HP2 — 150 câu)
+        Ngân hàng câu hỏi trắc nghiệm <span class="font-semibold text-slate-700">GDQP-AN</span> (HP1, HP2 &amp; PDL — 223 câu)
       </div>
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
         <span>✨</span>
@@ -300,13 +302,6 @@
   </footer>
 
   <script>
-    /**
-     * DỮ LIỆU 150 CÂU HỎI TRẮC NGHIỆM GDQP-AN (80 câu HP1 + 70 câu HP2)
-     * Trích xuất từ tài liệu "NH câu hỏi Qp-an.docx".
-     * Lưu ý: Vì file gốc không kèm bảng đáp án chốt sẵn, hệ thống sử dụng bộ key tham chiếu/gợi ý
-     * (mặc định đánh dấu 'A' ở các câu chưa xác thực hoặc key tham chiếu) và cho phép sửa trực tiếp
-     * trong tab "Tra cứu / Key" hoặc qua Xuất/Nhập JSON.
-     */
     const RAW_QUESTIONS = [
       // ================= HP1 (80 câu: Bài 2 -> Bài 11) =================
       { id: "HP1-1", part: "HP1", num: 1, lesson: "Bài 2", q: "Theo quan điểm của chủ nghĩa Mác-Lênin về chiến tranh:", options: { A: "Chiến tranh Là một hiện tượng chính trị xã hội có tính lịch sử.", B: "Chiến tranh Là những cuộc xung đột tự phát ngẫu nhiên.", C: "Chiến tranh Là một hiện tượng xã hội mang tính vĩnh viễn.", D: "Chiến tranh Là những xung đột do mâu thuẫn không mang tính xã hội." }, key: "A", note: "Chiến tranh là hiện tượng chính trị - xã hội có tính lịch sử." },
@@ -317,7 +312,6 @@
       { id: "HP1-6", part: "HP1", num: 6, lesson: "Bài 2", q: "Theo quan điểm Hồ Chí Minh, Quân đội nhân dân Việt Nam có những chức năng nào:", options: { A: "Chiến đấu, sẵn sàng chiến đấu, lao động sản xuất.", B: "Huấn luyện, công tác và lao động sản xuất.", C: "Sẵn sàng chiến đấu, cứu hộ cứu nạn, và huấn luyện.", D: "Chiến đấu, công tác và lao động sản xuất." }, key: "D", note: "Ba chức năng: đội quân chiến đấu, đội quân công tác, đội quân lao động sản xuất." },
       { id: "HP1-7", part: "HP1", num: 7, lesson: "Bài 2", q: "Yếu tố xét cho cùng quyết định nhất sức mạnh chiến đấu của quân đội là:", options: { A: "Vũ khí trang bị, phương tiện chiến tranh.", B: "Chính trị tinh thần.", C: "Kỷ luật của quân đội.", D: "Nghệ thuật quân sự." }, key: "B", note: "Yếu tố chính trị - tinh thần giữ vai trò quyết định." },
       { id: "HP1-8", part: "HP1", num: 8, lesson: "Bài 2", q: "Quan điểm chủ nghĩa Mac-Lênin về bản chất giai cấp của quân đội:", options: { A: "Mang bản chất của giai cấp bóc lột.", B: "Mang bản chất của nhân dân lao động.", C: "Mang bản chất của giai cấp, của nhà nước đã tổ chức, nuôi dưỡng và sử dụng quân đội đó.", D: "Mang bản chất của dân tộc sử dụng quân đội đó." }, key: "C", note: "Quân đội mang bản chất của giai cấp, nhà nước tổ chức và sử dụng nó." },
-
       { id: "HP1-9", part: "HP1", num: 9, lesson: "Bài 3", q: "Đảng ta khẳng định vị trí của nền quốc phòng toàn dân, an ninh nhân dân:", options: { A: "Luôn luôn coi trọng Quốc phòng – An ninh, coi đó là nhiệm vụ quan trọng.", B: "Luôn luôn coi trọng Quốc phòng – An ninh, coi đó là nhiệm vụ chủ yếu hàng đầu.", C: "Luôn luôn coi trọng Quốc phòng – An ninh, coi đó là nhiệm vụ chiến lược.", D: "Luôn luôn coi trọng Quốc phòng – An ninh, coi đó là nhiệm vụ trọng tâm." }, key: "C", note: "QP-AN là nhiệm vụ trọng yếu, thường xuyên; bảo vệ Tổ quốc là nhiệm vụ chiến lược." },
       { id: "HP1-10", part: "HP1", num: 10, lesson: "Bài 3", q: "Một trong những đặc trưng của nền quốc phòng toàn dân, an ninh nhân dân là:", options: { A: "Nền Quốc phòng – An ninh mang tính giai cấp, nhân dân sâu sắc.", B: "Nền Quốc phòng – An ninh bảo vệ quyền lợi của dân.", C: "Nền Quốc phòng – An ninh do nhân dân xây dựng, mang tính nhân dân sâu sắc.", D: "Nền Quốc phòng – An ninh vì dân, của dân, do dân." }, key: "D", note: "Chỉ có nền quốc phòng, an ninh vì dân, của dân, do dân mới thực sự vững mạnh." },
       { id: "HP1-11", part: "HP1", num: 11, lesson: "Bài 3", q: "Nội dung xây dựng tiềm lực chính trị, tinh thần là:", options: { A: "Xây dựng khối đại đoàn kết toàn dân; nâng cao cảnh giác cách mạng; giữ vững ổn định chính trị, trật tự an toàn xã hội và thực hiện tốt giáo dục quốc phòng, an ninh.", B: "Chính trị tinh thần.", C: "Kỷ luật của quân đội.", D: "Nghệ thuật quân sự." }, key: "A", note: "Gắn liền đại đoàn kết toàn dân, ổn định chính trị và GDQP-AN." },
@@ -327,7 +321,6 @@
       { id: "HP1-15", part: "HP1", num: 15, lesson: "Bài 3", q: "Một trong những nội dung xây dựng thế trận quốc phòng toàn dân - an ninh nhân dân là:", options: { A: "Tổ chức phòng thủ dân sự, kết hợp cải tạo địa hình với xây dựng hạ tầng và các công trình QP – AN.", B: "Tổ chức phòng thủ dân sự bảo đảm an toàn cho người.", C: "Tổ chức phòng thủ dân sự, chủ động tiến công tiêu diệt địch.", D: "Tổ chức phòng thủ dân sự bảo đảm an toàn cho người và của cải vật chất." }, key: "A", note: "Kết hợp phòng thủ dân sự, cải tạo địa hình và công trình QP-AN." },
       { id: "HP1-16", part: "HP1", num: 16, lesson: "Bài 3", q: "Một trong những nội dung xây dựng thế trận quốc phòng toàn dân - an ninh nhân dân là:", options: { A: "Phân vùng chiến lược về quốc phòng – an ninh kết hợp với vùng kinh tế.", B: "Phân vùng chiến lược về quốc phòng – an ninh kết hợp với quy hoạch dân cư.", C: "Phân vùng chiến lược về quốc phòng – an ninh kết hợp xây dựng các phương án phòng thủ.", D: "Phân vùng chiến lược về quốc phòng – an ninh kết hợp với bảo toàn lực lượng." }, key: "A", note: "Phân vùng chiến lược QP-AN gắn với vùng kinh tế." },
       { id: "HP1-17", part: "HP1", num: 17, lesson: "Bài 3", q: "Luật Quốc phòng của nước Cộng hòa xã hội chủ nghĩa Việt Nam có hiệu lực từ khi nào?", options: { A: "Năm 1/1/2018.", B: "Năm 1/1/2019.", C: "Năm 1/1/2020.", D: "Năm 1/1/2021." }, key: "B", note: "Luật Quốc phòng 2018 có hiệu lực từ 01/01/2019." },
-
       { id: "HP1-18", part: "HP1", num: 18, lesson: "Bài 4", q: "Lực lượng trong chiến tranh nhân dân bảo vệ tổ quốc gồm:", options: { A: "Lực lượng vũ trang ba thứ quân.", B: "Lực lượng toàn dân lấy lực lượng vũ trang ba thứ quân làm nòng cốt.", C: "Lực lượng vũ trang ba thứ quân kết hợp các lực lượng vũ trang khác.", D: "Là sự phối hợp giữa các lực lượng." }, key: "B", note: "Toàn dân đánh giặc, LLVT 3 thứ quân làm nòng cốt." },
       { id: "HP1-19", part: "HP1", num: 19, lesson: "Bài 4", q: "Lực lượng vũ trang nhân dân trong bảo vệ tổ quốc có vị trí:", options: { A: "Là lực lượng xung kích trong các hoạt động quân sự.", B: "Là lực lượng nòng cốt của quốc phòng toàn dân và chiến tranh nhân dân.", C: "Là lực lượng chủ yếu của sự nghiệp bảo vệ tổ quốc.", D: "Là lực lượng quyết định của sự nghiệp bảo vệ tổ quốc." }, key: "B", note: "LLVTND là lực lượng nòng cốt." },
       { id: "HP1-20", part: "HP1", num: 20, lesson: "Bài 4", q: "Đối tượng của chiến tranh nhân dân bảo vệ tổ quốc:", options: { A: "Là bọn phản động người Việt lưu vong ở nước ngoài.", B: "Là chủ nghĩa đế quốc và các thế lực phản động.", C: "Đế quốc Mỹ và bọn ngụy quân, ngụy quyền chế độ cũ.", D: "Chủ nghĩa khủng bố quốc tế." }, key: "B", note: "Chủ nghĩa đế quốc và các thế lực phản động." },
@@ -336,7 +329,6 @@
       { id: "HP1-23", part: "HP1", num: 23, lesson: "Bài 4", q: "Một trong những tính chất của chiến tranh nhân dân bảo vệ tổ quốc:", options: { A: "Là cuộc chiến tranh tự vệ, chính nghĩa.", B: "Là cuộc chiến tranh cách mạng, bảo vệ độc lập dân tộc.", C: "Là cuộc chiến tranh chính nghĩa, tự vệ cách mạng.", D: "Là cuộc chiến tranh chính nghĩa, bảo vệ chế độ chủ nghĩa xã hội." }, key: "C", note: "Chiến tranh chính nghĩa, tự vệ cách mạng." },
       { id: "HP1-24", part: "HP1", num: 24, lesson: "Bài 4", q: "Một trong những tính chất của chiến tranh nhân dân bảo vệ Tổ quốc là:", options: { A: "Là cuộc chiến tranh toàn dân, lấy lực lượng vũ trang làm nòng cốt.", B: "Là cuộc chiến tranh toàn dân, toàn diện, lấy lực lượng vũ trang ba thứ quân làm nòng cốt.", C: "Là cuộc chiến tranh toàn diện lấy quân sự là quyết định.", D: "Là cuộc chiến tranh cách mạng chống các thế lực phản cách mạng." }, key: "B", note: "Toàn dân, toàn diện, lấy LLVT 3 thứ quân làm nòng cốt." },
       { id: "HP1-25", part: "HP1", num: 25, lesson: "Bài 4", q: "Một trong những mục đích của chiến tranh nhân dân bảo vệ tổ quốc Việt Nam:", options: { A: "Bảo vệ vững chắc độc lập, chủ quyền; bảo vệ Đảng, Nhà nước; bảo vệ lợi ích quốc gia, dân tộc; bảo vệ an ninh chính trị; giữ vững ổn định chính trị.", B: "Bảo vệ hậu phương vững chắc.", C: "Bảo đảm \"thế trận lòng dân\".", D: "Bảo đảm cho tiền tuyến càng đánh, càng mạnh." }, key: "A", note: "Mục đích cốt lõi của bảo vệ Tổ quốc." },
-
       { id: "HP1-26", part: "HP1", num: 26, lesson: "Bài 5", q: "Lực lượng vũ trang ba thứ quân gồm:", options: { A: "Bộ đội chủ lực, bộ đội địa phương, dân quân tự vệ.", B: "Quân đội, công an, dân quân tự vệ.", C: "Quân thường trực, quân dự bị, lực lượng dân phòng.", D: "Bộ đội địa phương, dân quân tự vệ, thanh niên xung phong." }, key: "A", note: "Bộ đội chủ lực, bộ đội địa phương, dân quân tự vệ." },
       { id: "HP1-27", part: "HP1", num: 27, lesson: "Bài 5", q: "Hãy chọn cụm từ đúng tương ứng vị trí (1) và (2) để làm rõ khái niệm sau: \"Lực lượng vũ trang nhân dân là……(1)……..và (2)...... do Đảng Cộng sản Việt Nam lãnh đạo, Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam quản lý\".", options: { A: "Lực lượng quân đội (1); bán vũ trang (2).", B: "Tiềm lực vũ trang (1); tiềm lực bán vũ trang (2).", C: "Tổ chức vũ trang (1); bán vũ trang (2).", D: "Tiềm lực quốc phòng (1); thế trận quốc phòng (2)." }, key: "C", note: "Tổ chức vũ trang và bán vũ trang." },
       { id: "HP1-28", part: "HP1", num: 28, lesson: "Bài 5", q: "Chọn từ thích hợp điền vào chỗ còn thiếu trong câu sau: \"Một trong những nhiệm vụ chủ yếu của LLVTND là chiến đấu thống nhất, toàn vẹn lãnh thổ của Tổ quốc\".", options: { A: "Tiêu diệt kẻ thù xâm lược", B: "Giành quyền độc lập", C: "Giành và giữ độc lập, chủ quyền", D: "Thắng lợi giữ vững chủ quyền" }, key: "C", note: "Giành và giữ độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ." },
@@ -344,7 +336,6 @@
       { id: "HP1-30", part: "HP1", num: 30, lesson: "Bài 5", q: "Nguyên tắc Đảng lãnh đạo của Đảng CSVN đối với các lực lượng vũ trang nhân dân là:", options: { A: "Tuyệt đối, thống nhất về mọi mặt.", B: "Tuyệt đối và trực tiếp.", C: "Tuyệt đối, trực tiếp về mọi mặt.", D: "Trực tiếp về mọi mặt." }, key: "C", note: "Tuyệt đối, trực tiếp về mọi mặt." },
       { id: "HP1-31", part: "HP1", num: 31, lesson: "Bài 5", q: "Chọn câu trả lời sai về quan điểm, nguyên tắc cơ bản trong xây dựng lực lượng vũ trang nhân dân ta hiện nay:", options: { A: "Giữ vững và tăng cường sự lãnh đạo của Đảng đối với lực lượng.", B: "Bảo đảm lực lượng vũ trang luôn trong tư thế sẵn sàng chiến đấu vũ trang nhân dân.", C: "Xây dựng lực lượng vũ trang nhân dân lấy chất lượng là chính, lấy xây dựng quân sự làm cơ sở.", D: "Tự lực, tự cường xây dựng lực lượng vũ trang nhân dân." }, key: "C", note: "Lấy xây dựng chính trị làm cơ sở, không phải xây dựng quân sự." },
       { id: "HP1-32", part: "HP1", num: 32, lesson: "Bài 5", q: "Chọn cụm từ còn thiếu trong câu để làm rõ: \"Quan điểm cơ bản của Đảng xây dựng lực lượng vũ trang nhân dân lấy xây dựng… làm cơ sở\".", options: { A: "Quân sự.", B: "Hậu cần, tài chính.", C: "Chính trị.", D: "Nghệ thuật quân sự." }, key: "C", note: "Lấy xây dựng chính trị làm cơ sở." },
-
       { id: "HP1-33", part: "HP1", num: 33, lesson: "Bài 6", q: "Một trong những cơ sở lý luận của sự kết hợp kinh tế với quốc phòng - an ninh là:", options: { A: "Kinh tế quyết định việc cung ứng vật chất cho quốc phòng - an ninh.", B: "Kinh tế quyết định việc cung cấp số lượng, chất lượng nguồn nhân lực cho quốc phòng - an ninh.", C: "Kinh tế quyết định nguồn gốc ra đời, sức mạnh của quốc phòng an ninh.", D: "Kinh tế quyết định việc cung cấp kỹ thuật, công nghệ cho quốc phòng - an ninh." }, key: "C", note: "Kinh tế quyết định nguồn gốc ra đời, sức mạnh của QP-AN." },
       { id: "HP1-34", part: "HP1", num: 34, lesson: "Bài 6", q: "Kế sách \"ngụ binh ư nông\" được thực hiện đầu tiên ở nước ta vào triều đại nào?", options: { A: "Nhà Đinh.", B: "Nhà Tiền Lê.", C: "Nhà Lý.", D: "Nhà Hậu Lê." }, key: "C", note: "Thời Lý thực hiện chính sách ngụ binh ư nông." },
       { id: "HP1-35", part: "HP1", num: 35, lesson: "Bài 6", q: "\"Động vi binh tĩnh vi dân\" nghĩa là:", options: { A: "Khi đất nước hoà bình làm người lính sẵn sàng chiến đấu.", B: "Khi đất nước chiến tranh làm người dân phát triển kinh tế.", C: "Khi đất nước có chiến tranh, bình yên đều phải làm người dân xây dựng, phát triển kinh tế.", D: "Khi đất nước có chiến tranh làm người lính, đất nước bình yên làm người dân phát triển xây dựng kinh tế." }, key: "D", note: "Động (chiến tranh) là lính, tĩnh (hòa bình) là dân." },
@@ -353,16 +344,14 @@
       { id: "HP1-38", part: "HP1", num: 38, lesson: "Bài 6", q: "Một trong những nội dung kết hợp kinh tế với quốc phòng - an ninh ở các vùng kinh tế trọng điểm là:", options: { A: "Phát triển kinh tế phải đáp ứng nhu cầu dân sinh thời bình và nhu cầu chi viện cho chiến trường khi có chiến tranh.", B: "Phát triển kinh tế phải đáp ứng phục vụ nhu cầu dân sinh và nhu cầu dự trữ.", C: "Phát triển kinh tế phải đáp ứng yêu cầu phòng thủ ở từng tỉnh, thành phố.", D: "Phát triển kinh tế phải đáp ứng đầy đủ nhu cầu dân sinh và nhu cầu quân sự." }, key: "A", note: "Vừa phục vụ dân sinh thời bình, vừa chi viện khi chiến tranh." },
       { id: "HP1-39", part: "HP1", num: 39, lesson: "Bài 6", q: "Một trong những nội dung kết hợp kinh tế với quốc phòng an ninh ở vùng biển, đảo cần tập trung là:", options: { A: "Có cơ chế chính sách thoả đáng để động viên, khích lệ dân ra đảo bám trụ làm ăn lâu dài.", B: "Có cơ chế chính sách thoả đáng để động viên dân đầu tư tàu thuyền đánh bắt xa bờ.", C: "Có cơ chế chính sách thoả đáng để động viên ngư dân thành lập các tổ chức tự vệ trên biển.", D: "Có cơ chế chính sách thoả đáng để ngư dân xây dựng các trận địa phòng thủ." }, key: "A", note: "Động viên dân bám trụ, phát triển kinh tế gắn với giữ đảo." },
       { id: "HP1-40", part: "HP1", num: 40, lesson: "Bài 6", q: "Một trong những cơ sở lý luận của sự kết hợp kinh tế và quốc phòng - an ninh là:", options: { A: "Quốc phòng an ninh tạo ra cơ sở vật chất xây dựng kinh tế.", B: "Quốc phòng an ninh tạo ra những biến động kích thích kinh tế.", C: "Quốc phòng an ninh và kinh tế có quan hệ, tác động qua lại lẫn nhau.", D: "Quốc phòng an ninh phụ thuộc vào kinh tế." }, key: "C", note: "Kinh tế và QP-AN tác động qua lại lẫn nhau." },
-
       { id: "HP1-41", part: "HP1", num: 41, lesson: "Bài 7", q: "Lý Thường Kiệt sử dụng biện pháp \"Tiên phát chế nhân\" nghĩa là:", options: { A: "Chuẩn bị chu đáo, chặn đánh địch từ khi mới xâm lược.", B: "Chuẩn bị thế trận phòng thủ, chống địch làm địch bị động.", C: "Chuẩn bị đầy đủ vũ khí trang bị để giành thế chủ động đánh địch.", D: "Chủ động tiến công trước, đẩy kẻ thù vào thể bị động." }, key: "D", note: "Chủ động tiến công trước để giành thế chủ động." },
       { id: "HP1-42", part: "HP1", num: 42, lesson: "Bài 7", q: "Một trong những nội dung nghệ thuật đánh giặc của ông cha ta là:", options: { A: "Lấy nhỏ chiến đấu, lấy ít địch nhiêu, lây yêu thăng mạnh.", B: "Lấy nhỏ đánh lớn, đánh địch sô nhiêu, lây yêu chông mạnh.", C: "Lấy nhỏ đánh lớn, lấy ít địch nhiều, lấy yếu chống mạnh.", D: "Lấy yếu thắng mạnh, lấy ít thắng nhiều, bao vây tiêu diệt." }, key: "C", note: "Lấy nhỏ đánh lớn, lấy ít địch nhiều, lấy yếu chống mạnh." },
       { id: "HP1-43", part: "HP1", num: 43, lesson: "Bài 7", q: "Đặc trưng của nghệ thuật quân sự Việt Nam là:", options: { A: "Lấy kế thắng lực.", B: "Lấy thế thắng lực.", C: "Lấy mưu thắng lực.", D: "Lấy ý chí thắng lực." }, key: "B", note: "Nghệ thuật tạo thế và lấy thế thắng lực." },
       { id: "HP1-44", part: "HP1", num: 44, lesson: "Bài 7", q: "Một trong những nghệ thuật đánh giặc của ông cha ta là:", options: { A: "Kết hợp đấu tranh giữa các mặt trận quân sự, chính trị, ngoại giao, binh vận.", B: "Kết hợp đấu tranh giữa các mặt trận quân sự, chính trị, ngoại giao, dân vận.", C: "Kết hợp đấu tranh giữa các mặt trận quân sự, chính trị, ngoại thương, dân vận.", D: "Kết hợp đấu tranh giữa các mặt trận quân sự, kinh tế, ngoại giao, binh vận." }, key: "A", note: "Quân sự, chính trị, ngoại giao, binh vận." },
       { id: "HP1-45", part: "HP1", num: 45, lesson: "Bài 7", q: "Tư tưởng tích cực chủ động tiến công được xem là sợi chỉ đỏ:", options: { A: "Xuyên suốt trong quá trình tiến hành và khắc phục hậu quả chiến tranh.", B: "Xuyên suốt trong quá trình chuẩn bị và tiến hành chiến tranh.", C: "Xuyên suốt trong quá trình huấn luyện và đề ra các kế sách chiến tranh.", D: "Xuyên suốt trong quá trình đánh giá nghiên cứu về kẻ thù." }, key: "B", note: "Xuyên suốt chuẩn bị và tiến hành chiến tranh." },
-      { id: "HP1-46", part: "HP1", num: 46, lesson: "Bài 7", q: "Trong nghệ thuật kết hợp đấu tranh giữa các mặt trận thì chính trị được xác định:", options: { A: "Là mặt trận quan trọng nhất, chủ yếu nhất.", B: "Là mặt trận quyết định thắng lợi trực tiếp của chiến tranh.", C: "Là cơ sở để tạo ra sức mạnh về quân sự.", D: "Là mặt trận chủ yếu để phân hóa, cô lập kẻ thù." }, key: "C", note: "Là cơ sở để tạo ra sức mạnh về quân sự.." },
+      { id: "HP1-46", part: "HP1", num: 46, lesson: "Bài 7", q: "Trong nghệ thuật kết hợp đấu tranh giữa các mặt trận thì chính trị được xác định:", options: { A: "Là mặt trận quan trọng nhất, chủ yếu nhất.", B: "Là mặt trận quyết định thắng lợi trực tiếp của chiến tranh.", C: "Là cơ sở để tạo ra sức mạnh về quân sự.", D: "Là mặt trận chủ yếu để phân hóa, cô lập kẻ thù." }, key: "C", note: "Là cơ sở để tạo ra sức mạnh về quân sự." },
       { id: "HP1-47", part: "HP1", num: 47, lesson: "Bài 7", q: "Một trong những cơ sở hình thành nghệ thuật quân sự Việt Nam là:", options: { A: "Truyền thống đánh giặc của tổ tiên.", B: "Nghệ thuật quân sự của các nước xã hội chủ nghĩa.", C: "Luận điểm về đấu tranh giai cấp của chủ nghĩa Mác - Lênin.", D: "Tất cả đáp án đều đúng." }, key: "A", note: "Truyền thống đánh giặc của tổ tiên." },
       { id: "HP1-48", part: "HP1", num: 48, lesson: "Bài 7", q: "Một trong những nội dung chiến lược quân sự của Đảng ta là:", options: { A: "Xác định đúng kẻ thù, đúng đối tượng tác chiến.", B: "Xác định đúng kẻ thù, đúng đối tác.", C: "Xác định đúng đối tượng, đúng đối tác.", D: "Xác định đúng lực lượng và đối tác của ta." }, key: "A", note: "Xác định đúng kẻ thù, đối tượng tác chiến." },
-
       { id: "HP1-49", part: "HP1", num: 49, lesson: "Bài 8", q: "Đường bờ biển Việt Nam dài khoảng bao nhiêu km?", options: { A: "3620 km", B: "3260 km", C: "3026 km", D: "2630 km" }, key: "B", note: "Bờ biển Việt Nam dài khoảng 3.260 km." },
       { id: "HP1-50", part: "HP1", num: 50, lesson: "Bài 8", q: "Điền cụm từ còn thiếu ở vị trí tương ứng vào chỗ còn trống trong câu sau: \"Nhà nước thực hiện chủ quyền ...... với nội thủy như trên lãnh thổ đất liền\"", options: { A: "Hoàn toàn, tuyệt đối.", B: "Hoàn toàn, tuyệt đối và đầy đủ.", C: "Tuyệt đối, trực tiếp và đầy đủ.", D: "Hoàn toàn, thống nhất và đầy đủ." }, key: "B", note: "Hoàn toàn, tuyệt đối và đầy đủ." },
       { id: "HP1-51", part: "HP1", num: 51, lesson: "Bài 8", q: "Điền từ còn thiếu vào câu sau: \"Lãnh hải của Việt Nam có chiều rộng ... tính từ đường cơ sở ven bờ lục địa Việt Nam\".", options: { A: "12 hải lý", B: "24 hải lý", C: "200 hải lý", D: "350 hải lý" }, key: "A", note: "Lãnh hải rộng 12 hải lý." },
@@ -371,7 +360,6 @@
       { id: "HP1-54", part: "HP1", num: 54, lesson: "Bài 8", q: "Vùng tiếp giáp lãnh hải của Việt Nam là:", options: { A: "Vùng biển nằm trong lãnh hải, có chiều rộng 15 hải lý tính từ ranh giới ngoài của lãnh hải.", B: "Vùng biển tiếp liền và nằm trên lãnh hải, có chiều rộng 24 hải lý tính từ ranh giới ngoài của lãnh hải.", C: "Vùng biển tiếp liền và nằm ngoài lãnh hải, có chiều rộng 12 hải lý tính từ ranh giới ngoài của lãnh hải.", D: "Vùng biển nằm ngoài lãnh hải, có chiều rộng 50 hải lý tính từ ranh giới trong của lãnh hải." }, key: "C", note: "Rộng 12 hải lý tính từ ranh giới ngoài lãnh hải." },
       { id: "HP1-55", part: "HP1", num: 55, lesson: "Bài 8", q: "Hiện nay, bao nhiêu đơn vị hành chính cấp tỉnh của Việt Nam có đường bờ biển?", options: { A: "28 đơn vị", B: "24 đơn vị", C: "26 đơn vị", D: "22 đơn vị" }, key: "A", note: "28 tỉnh/thành phố ven biển (theo ngân hàng câu hỏi)." },
       { id: "HP1-56", part: "HP1", num: 56, lesson: "Bài 8", q: "Phạm vi vùng đặc quyền kinh tế gồm khối nước, đáy biển và lòng đất dưới đáy biển và vùng trời phía trên của khối nước rộng:", options: { A: "200 hải lý tính từ đường cơ sở.", B: "320 hải lý tính từ đường cơ sở.", C: "200 hải lý tính từ đường biên giới quốc gia trên biển.", D: "320 hải lý tính từ đường biên giới quốc gia trên biển." }, key: "A", note: "200 hải lý tính từ đường cơ sở." },
-
       { id: "HP1-57", part: "HP1", num: 57, lesson: "Bài 9", q: "Lực lượng dân quân tự vệ là:", options: { A: "Lực lượng vũ trang quần chúng không thoát ly sản xuất, công tác.", B: "Lực lượng quần chúng được vũ trang sẵn sàng chiến đấu.", C: "Lực lượng vũ trang quần chúng bảo vệ và duy trì sản xuất, công tác.", D: "Lực lượng vũ trang quần chúng bảo vệ nền kinh tế và văn hóa." }, key: "A", note: "Không thoát ly sản xuất, công tác." },
       { id: "HP1-58", part: "HP1", num: 58, lesson: "Bài 9", q: "Lực lượng dân quân tự vệ đặt dưới sự chỉ huy cao nhất của:", options: { A: "Bộ Quốc phòng.", B: "Đảng Cộng sản Việt Nam.", C: "Ủy ban nhân dân các cấp.", D: "Hội đồng nhân dân các cấp." }, key: "A", note: "Chỉ huy của Bộ trưởng Bộ Quốc phòng / Bộ Quốc phòng." },
       { id: "HP1-59", part: "HP1", num: 59, lesson: "Bài 9", q: "Lực lượng dân quân tự vệ đặt dưới sự quản lý, điều hành của:", options: { A: "Chính phủ và Bộ chỉ huy quân sự các cấp.", B: "Đảng ủy và ủy ban nhân dân các cấp.", C: "Chính phủ và Bộ Quốc phòng.", D: "Chính phủ và ủy ban nhân dân các cấp." }, key: "D", note: "Quản lý, điều hành của Chính phủ và UBND các cấp." },
@@ -380,7 +368,6 @@
       { id: "HP1-62", part: "HP1", num: 62, lesson: "Bài 9", q: "Độ tuổi của công dân Việt Nam có nghĩa vụ tham gia lực lượng dân quân tự vệ là:", options: { A: "Nam từ đủ 18 tuổi đến hết 45 tuổi, nữ từ đủ 18 tuổi đến hết 40 tuổi.", B: "Nam từ đủ 20 tuổi đến hết 45 tuổi, nữ từ đủ 18 tuổi đến hết 40 tuổi.", C: "Nam từ đủ 18 tuổi đến hết 50 tuổi, nữ từ đủ 20 tuổi đến hết 45 tuổi.", D: "Nam từ đủ 20 tuổi đến hết 45 tuổi, nữ từ đủ 20 tuổi đến hết 40 tuổi." }, key: "A", note: "Nam đủ 18 đến hết 45; nữ đủ 18 đến hết 40." },
       { id: "HP1-63", part: "HP1", num: 63, lesson: "Bài 9", q: "Lực lượng dự bị động viên bao gồm:", options: { A: "Quân nhân dự bị và phương tiện kỹ thuật dự bị đã được đăng ký, quản lý và sắp xếp vào đơn vị dự bị động viên.", B: "Sĩ quan dự bị, quân nhân chuyên nghiệp dự bị và hạ sĩ quan, binh sĩ dự bị được đăng ký theo quy định của luật.", C: "Quân nhân dự bị, phương tiện kỹ thuật dự bị, đơn vị dự bị động viên, đơn vị chuyên môn dự bị và chủ phương tiện kỹ thuật dự bị.", D: "Sĩ quan Quân đội nhân dân Việt Nam, hạ sĩ quan, binh sĩ phục vụ trong ngạch dự bị." }, key: "A", note: "Quân nhân dự bị và phương tiện kỹ thuật dự bị đã đăng ký, sắp xếp." },
       { id: "HP1-64", part: "HP1", num: 64, lesson: "Bài 9", q: "Trong xây dựng, huy động lực lượng dự bị động viên hành vi nào sau đây bị nghiêm cấm?", options: { A: "Huy động, điều động lực lượng dự bị động viên đột xuất.", B: "Phân biệt đối xử về thành phần xã hội, dân tộc trong xây dựng, huy động lực lượng dự bị động viên.", C: "Trốn tránh thực hiện trách nhiệm của quân nhân dự bị, nghĩa vụ của chủ phương tiện kỹ thuật dự bị được huy động, điều động.", D: "Không đăng ký vào đơn vị dự bị sau khi hoàn thành nghĩa vụ quân sự." }, key: "C", note: "Trốn tránh thực hiện trách nhiệm của quân nhân dự bị, nghĩa vụ của chủ phương tiện kỹ thuật dự bị được huy động, điều động." },
-
       { id: "HP1-65", part: "HP1", num: 65, lesson: "Bài 10", q: "Điền vào chỗ trống trong câu văn sau: \"Huy động sức mạnh của nhân dân để ……, phát hiện, ngăn chặn đấu tranh với các loại tội phạm, bảo vệ an ninh chính trị, giữ gìn trật tự an toàn xã hội…\"", options: { A: "Tăng cường", B: "Phòng ngừa", C: "Kịp thời", D: "Chủ động" }, key: "B", note: "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh." },
       { id: "HP1-66", part: "HP1", num: 66, lesson: "Bài 10", q: "Một trong những đặc điểm của cuộc đấu tranh bảo vệ an ninh Tổ quốc là:", options: { A: "Diễn ra trên lĩnh vực, không gian địa bàn, mọi lĩnh vực.", B: "Diễn ra trên mọi lĩnh vực của đời sống chính trị, kinh tế, văn hóa, xã hội.", C: "Với mục đích bảo vệ an ninh chính trị, Đảng, Nhà nước và nhân dân.", D: "Cuộc đấu tranh mang tính đặc thù của công an nhân dân." }, key: "A", note: "Diễn ra trên lĩnh vực, không gian địa bàn, mọi lĩnh vực." },
       { id: "HP1-67", part: "HP1", num: 67, lesson: "Bài 10", q: "Phong trào \"Ngũ gia liên bảo\" là phong trào hành động cách mạng của nhân dân trong thời kì nào?", options: { A: "Thời kì chống Pháp.", B: "Thời kì chống Mỹ, cứu nước.", C: "Thời kì đổi mới.", D: "Thời kì hội nhập quốc tế." }, key: "A", note: "Phong trào Ngũ gia liên bảo thời kỳ chống Pháp." },
@@ -388,20 +375,19 @@
       { id: "HP1-69", part: "HP1", num: 69, lesson: "Bài 10", q: "Kế thừa tư tưởng của ông cha ta và vai trò của nhân dân, Đảng ta và Chủ tịch Hồ Chí Minh luôn nêu cao tư tưởng gì?", options: { A: "Cách mạng là của dân, do dân và vì dân.", B: "Cách mạng vì lợi ích của quần chúng nhân dân.", C: "Quần chúng nhân dân là lực lượng đông đảo của đất nước.", D: "Nhân dân quyết định sự phát triển của cách mạng." }, key: "A", note: "Cách mạng là của dân, do dân và vì dân." },
       { id: "HP1-70", part: "HP1", num: 70, lesson: "Bài 10", q: "Chọn đáp án đúng nhất về vai trò của quần chúng nhân dân trong bảo vệ an ninh Tổ quốc.", options: { A: "Có khả năng truy bắt tội phạm.", B: "Có khả năng phát hiện tội phạm.", C: "Có khả năng thu hẹp dần đối tượng phạm tội.", D: "Có khả năng làm giảm tội phạm." }, key: "B", note: "Nhân dân có khả năng phát hiện sớm tội phạm." },
       { id: "HP1-71", part: "HP1", num: 71, lesson: "Bài 10", q: "Chọn đáp án đúng nhất về vai trò của quần chúng nhân dân trong bảo vệ an ninh Tổ quốc.", options: { A: "Quần chúng nhân dân là lực lượng đông đảo, là nền tảng trong bảo vệ an ninh Tổ quốc.", B: "Quần chúng nhân dân là động lực chính để thúc đẩy sự phát triển bền vững của xã hội.", C: "Người dân có ý thức tự giác sẽ có ý nghĩa kinh tế và chính trị trong bảo vệ an ninh Tổ quốc.", D: "Người dân có ý thức tự giác, có tinh thần làm chủ trong xây dựng cuộc sống bình yên cho bản thân và cộng đồng." }, key: "A", note: "Quần chúng nhân dân là nền tảng." },
-      { id: "HP1-72", part: "HP1", num: 72, lesson: "Bài 10", q: "Vì sao phải lôi cuốn mọi tầng lớp nhân dân tham gia vào phong trào bảo vệ an ninh Tổ quốc?", options: { A: "Vì lực lượng công an có hạn, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần.", B: "Vì các đối tượng phạm tội có trình độ cao, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần.", C: "Vì các đối tượng phạm tội có nhiều thủ đoạn tinh vi, nên công tác bảo vệ và ANTT không thể thực hiện bằng chuyên môn đơn thuần.", D: "Vì lực lượng công an cần phát hiện kịp thời các đối tượng phạm tội." }, key: "A", note: "Vì lực lượng công an có hạn, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần.." },
-
+      { id: "HP1-72", part: "HP1", num: 72, lesson: "Bài 10", q: "Vì sao phải lôi cuốn mọi tầng lớp nhân dân tham gia vào phong trào bảo vệ an ninh Tổ quốc?", options: { A: "Vì lực lượng công an có hạn, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần.", B: "Vì các đối tượng phạm tội có trình độ cao, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần.", C: "Vì các đối tượng phạm tội có nhiều thủ đoạn tinh vi, nên công tác bảo vệ và ANTT không thể thực hiện bằng chuyên môn đơn thuần.", D: "Vì lực lượng công an cần phát hiện kịp thời các đối tượng phạm tội." }, key: "A", note: "Vì lực lượng công an có hạn, nên công tác bảo vệ an ninh trật tự không thể thực hiện bằng chuyên môn đơn thuần." },
       { id: "HP1-73", part: "HP1", num: 73, lesson: "Bài 11", q: "Bảo vệ an ninh quốc gia là:", options: { A: "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh làm thất bại các hoạt động xâm hại an ninh quốc gia.", B: "Phòng ngừa, phát hiện, ngăn chặn đấu tranh các hành động gây rối của kẻ thù.", C: "Bảo vệ bí mật nhà nước và các mục tiêu quan trọng về an ninh quốc gia.", D: "Bảo vệ các công trình, cơ sở chính trị, an ninh, quốc phòng, kinh tế, khoa học công nghệ của Nhà nước." }, key: "A", note: "Khái niệm bảo vệ an ninh quốc gia." },
       { id: "HP1-74", part: "HP1", num: 74, lesson: "Bài 11", q: "Một trong những nhiệm vụ bảo vệ an ninh quốc gia là gì?", options: { A: "Phòng ngừa, đấu tranh làm thất bại mọi âm mưu của các lực lượng phản động xâm phạm an ninh quốc gia.", B: "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh làm thất bại các hoạt động xâm phạm an ninh quốc gia.", C: "Phòng ngừa, phát hiện, ngăn chặn mọi âm mưu, hành động gây bạo loạn, lật đổ của các thế lực thù địch.", D: "Phòng ngừa, phát hiện, ngăn chặn các thế lực thù địch xâm phạm biên giới quốc gia." }, key: "B", note: "Nhiệm vụ cốt lõi bảo vệ ANQG." },
       { id: "HP1-75", part: "HP1", num: 75, lesson: "Bài 11", q: "Đâu là nhiệm vụ bảo vệ an ninh quốc gia?", options: { A: "Bảo vệ an ninh biên giới, văn hóa, thông tin, tôn giáo.", B: "Bảo vệ bí mật các tổ chức chính trị - xã hội và các công trình quốc phòng - an ninh.", C: "Bảo vệ bí mật các cấp chính quyền, sự nghiệp công nghiệp hoá, hiện đại hóa đất nước.", D: "Bảo vệ an ninh về tư tưởng và văn hóa, khối đại đoàn kết toàn dân tộc, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân." }, key: "D", note: "Bảo vệ tư tưởng, văn hóa, đại đoàn kết và quyền lợi hợp pháp." },
       { id: "HP1-76", part: "HP1", num: 76, lesson: "Bài 11", q: "Một trong những nguyên tắc bảo vệ an ninh quốc gia là:", options: { A: "Bảo vệ an ninh tư tưởng văn hóa, khối đại đoàn kết dân tộc, quyền lợi của nhân dân.", B: "Đặt dưới sự lãnh đạo của Đảng Cộng sản Việt Nam, sự quản lý thống nhất của Nhà nước.", C: "Phòng ngừa, phát hiện, ngăn chặn, đấu tranh làm thất bại, loại trừ các hoạt động xâm phạm an ninh quốc gia.", D: "Bảo vệ bí mật của Nhà nước và các mục tiêu quan trọng." }, key: "B", note: "Đảng lãnh đạo, Nhà nước quản lý thống nhất." },
       { id: "HP1-77", part: "HP1", num: 77, lesson: "Bài 11", q: "Đâu là nguyên tắc bảo vệ an ninh quốc gia?", options: { A: "Kết hợp bảo vệ chế độ chính trị với bảo vệ độc lập chủ quyền thống nhất toàn vẹn lãnh thổ Tổ quốc.", B: "Kết hợp chặt chẽ nhiệm vụ bảo vệ an ninh quốc gia với xây dựng, phát triển kinh tế, văn hóa - xã hội.", C: "Kết hợp bảo vệ các cơ sở kinh tế với công trình an ninh - quốc phòng, khoa học kỹ thuật, văn hóa.", D: "Kết hợp chặt chẽ giữa phát triển kinh tế với bảo vệ công trình quốc phòng - an ninh." }, key: "B", note: "Kết hợp bảo vệ ANQG với phát triển KT-XH." },
-      { id: "HP1-78", part: "HP1", num: 78, lesson: "Bài 11", q: "Đâu là cơ quan chuyên trách bảo vệ an ninh quốc gia?", options: { A: "Công an, quân đội, bộ đội biên phòng, dân quân tự vệ, dự bị động viên.", B: "Công an, bộ đội chủ lực, bộ đội biên phòng, dân quân tự vệ và tình báo quân đội nhân dân.", C: " Cơ quan chỉ đạo, chỉ huy và các đơn vị bảo vệ an ninh quân đội.", D: "Cơ quan chỉ đạo, chỉ huy công an, bộ đội hải quân, cảnh sát biển." }, key: "C", note: "Cơ quan chuyên trách bảo vệ ANQG (Công an & Quân đội)." },
+      { id: "HP1-78", part: "HP1", num: 78, lesson: "Bài 11", q: "Đâu là cơ quan chuyên trách bảo vệ an ninh quốc gia?", options: { A: "Công an, quân đội, bộ đội biên phòng, dân quân tự vệ, dự bị động viên.", B: "Công an, bộ đội chủ lực, bộ đội biên phòng, dân quân tự vệ và tình báo quân đội nhân dân.", C: "Cơ quan chỉ đạo, chỉ huy và các đơn vị bảo vệ an ninh quân đội.", D: "Cơ quan chỉ đạo, chỉ huy công an, bộ đội hải quân, cảnh sát biển." }, key: "C", note: "Cơ quan chuyên trách bảo vệ ANQG (Công an & Quân đội)." },
       { id: "HP1-79", part: "HP1", num: 79, lesson: "Bài 11", q: "Nội dung bảo vệ an ninh quốc gia gồm:", options: { A: "Bảo vệ an ninh: chính trị nội bộ, kinh tế, văn hóa, tư tưởng, dân tộc, tôn giáo, biên giới, thông tin.", B: "Bảo vệ an ninh: chính trị nội bộ, an ninh kinh tế, Đảng, Nhà nước, nhân dân.", C: "Bảo vệ an ninh: kinh tế, văn hóa - tư tưởng, dân tộc và sự nghiệp công nghiệp hóa, hiện đại hóa.", D: "Bảo vệ an ninh: kinh tế, tôn giáo, dân tộc và nền văn hóa tiên tiến đậm đà bản sắc dân tộc." }, key: "A", note: "Đầy đủ các mảng an ninh chuyên ngành." },
       { id: "HP1-80", part: "HP1", num: 80, lesson: "Bài 11", q: "Một trong những nội dung bảo đảm trật tự an toàn xã hội là:", options: { A: "Bảo vệ an ninh thông tin.", B: "Bảo vệ môi trường.", C: "Bảo vệ nền kinh tế thị trường nhiều thành phần.", D: "Bảo vệ nền văn hóa." }, key: "B", note: "Bảo vệ môi trường là nội dung bảo đảm TTATXH." },
 
       // ================= HP2 (70 câu: Bài 1 -> Bài 7) =================
       { id: "HP2-1", part: "HP2", num: 1, lesson: "Bài 1", q: "Hãy tìm câu trả lời sai: Một trong những thủ đoạn của chiến lược \"Diễn biến hoà bình\" là:", options: { A: "Xâm nhập về văn hoá.", B: "Phát động chiến tranh hạt nhân.", C: "Chống phá về chính trị, tư tưởng.", D: "Vô hiệu hoá lực lượng vũ trang." }, key: "B", note: "Câu hỏi tìm ý SAI: Diễn biến hòa bình không phải phát động chiến tranh hạt nhân." },
-      { id: "HP2-2", part: "HP2", num: 2, lesson: "Bài 1", q: "Tìm câu trả lời sai: Một trong những đặc trưng chủ yếu của bạo loạn lật đổ là:", options: { A: " Hành động phá hoại của các thế lực thù địch cả trong và ngoài nước.", B: "Hoạt động thuần túy Quân sự.", C: "Nhằm lật đổ chính quyền để thiết lập chính quyền phản động ở địa phương hoặc trung ương.", D: "Hoạt động vừa vũ trang, vừa phi vũ trang của các lực lượng phản động trong nước." }, key: "B", note: "Câu hỏi tìm ý SAI: Bạo loạn lật đổ không thuần túy quân sự." },
+      { id: "HP2-2", part: "HP2", num: 2, lesson: "Bài 1", q: "Tìm câu trả lời sai: Một trong những đặc trưng chủ yếu của bạo loạn lật đổ là:", options: { A: "Hành động phá hoại của các thế lực thù địch cả trong và ngoài nước.", B: "Hoạt động thuần túy Quân sự.", C: "Nhằm lật đổ chính quyền để thiết lập chính quyền phản động ở địa phương hoặc trung ương.", D: "Hoạt động vừa vũ trang, vừa phi vũ trang của các lực lượng phản động trong nước." }, key: "B", note: "Câu hỏi tìm ý SAI: Bạo loạn lật đổ không thuần túy quân sự." },
       { id: "HP2-3", part: "HP2", num: 3, lesson: "Bài 1", q: "Tìm câu trả lời sai: Một trong những đặc điểm của hoạt động gây rối là:", options: { A: "Diễn ra tự phát do các phần tử chống đối trong xã hội kích động.", B: "Có khi lôi kéo được một bộ phận quần chúng tham gia.", C: "Hoạt động biểu tình có tổ chức.", D: "Dễ bị địch lợi dụng để tập dượt hoặc mở màn cho bạo loạn lật đổ." }, key: "C", note: "Câu hỏi tìm ý SAI: Gây rối thường mang tính tự phát/bị kích động." },
       { id: "HP2-4", part: "HP2", num: 4, lesson: "Bài 1", q: "Tìm câu trả lời đúng: Mục tiêu của chiến lược \"Diễn biến hoà bình\" là gì?", options: { A: "Tạo ra sự sụp đổ từ bên trong.", B: "Gây rối loạn trật tự trị an.", C: "Tạo điều kiện cho các lực lượng bên ngoài can thiệp.", D: "Tạo sự xâm lăng văn hoá." }, key: "A", note: "Mục tiêu: làm suy yếu, sụp đổ chế độ từ bên trong." },
       { id: "HP2-5", part: "HP2", num: 5, lesson: "Bài 1", q: "Mục đích của các thế lực thù địch khi tuyên truyền luận điệu \"phi chính trị hoá\" lực lượng vũ trang là:", options: { A: "Phá hoại trật tự, an toàn xã hội.", B: "Gây rối loạn trật tự, trị an.", C: "Kích động bạo loạn chính trị ở quy mô lớn.", D: "Xóa bỏ vai trò lãnh đạo của Đảng với lực lượng vũ trang." }, key: "D", note: "Nhằm làm suy yếu/xóa bỏ vai trò lãnh đạo của Đảng." },
@@ -410,20 +396,18 @@
       { id: "HP2-8", part: "HP2", num: 8, lesson: "Bài 1", q: "Chọn câu trả lời sai: Một trong những nội dung chống phá về tôn giáo, dân tộc của chiến lược \"Diễn biến hoà bình\" là:", options: { A: "Triệt để khai thác mâu thuẫn giữa các dân tộc để kích động, mua chuộc, xúi giục.", B: "Triệt để lợi dụng chính sách tự do tín ngưỡng để truyền bá tư tưởng phản động.", C: "Tạo dựng lực lượng đối trọng với nhà nước; tạo cơ hội nhen nhóm, cài cắm lực lượng và xây dựng tổ chức phản động.", D: "Xây dựng khối đại đoàn kết toàn dân." }, key: "D", note: "Xây dựng đại đoàn kết là nhiệm vụ của ta, không phải thủ đoạn chống phá." },
       { id: "HP2-9", part: "HP2", num: 9, lesson: "Bài 1", q: "Nguyên tắc xử lí khi có bạo loạn diễn ra là:", options: { A: "Nhanh gọn, kiên quyết, triệt để đúng đối tượng, không để lan rộng, kéo dài.", B: "Nhanh gọn, linh hoạt, khôn khéo đúng đối tượng, không để lan rộng, kéo dài.", C: "Kiên quyết, linh hoạt, mềm dẻo đúng đối tượng, không để lan rộng, kéo dài.", D: "Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, không để lan rộng, kéo dài." }, key: "D", note: "Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng." },
       { id: "HP2-10", part: "HP2", num: 10, lesson: "Bài 1", q: "Chủ nghĩa đế quốc và các thế lực thù địch sử dụng các vấn đề nhạy cảm nào sau đây để chống phá cách mạng Việt Nam?", options: { A: "Dân tộc.", B: "Nhân quyền.", C: "Tôn giáo.", D: "Tất cả đáp án đều đúng." }, key: "D", note: "Dân tộc, nhân quyền, tôn giáo." },
-
       { id: "HP2-11", part: "HP2", num: 11, lesson: "Bài 2", q: "Quan hệ dân tộc, sắc tộc hiện nay trên thế giới vẫn diễn ra phức tạp ở:", options: { A: "Châu Phi và châu Mỹ Latinh.", B: "Châu Á và châu Âu.", C: "Các nước xã hội chủ nghĩa.", D: "Các quốc gia, khu vực và trên quốc tế." }, key: "D", note: "Diễn ra ở nhiều quốc gia, khu vực và trên quốc tế." },
       { id: "HP2-12", part: "HP2", num: 12, lesson: "Bài 2", q: "Theo quan điểm của chủ nghĩa Mác - Lênin, giải quyết vấn đề dân tộc:", options: { A: "Vừa là quan điểm, vừa là phương châm của Nhà nước vô sản.", B: "Vừa là nhiệm vụ, vừa là phương thức của Nhà nước xã hội chủ nghĩa.", C: "Vừa là mục tiêu, vừa là động lực của cách mạng xã hội chủ nghĩa.", D: "Vừa là quan điểm, vừa là mục tiêu của Nhà nước xã hội chủ nghĩa." }, key: "C", note: "Vừa là mục tiêu, vừa là động lực." },
       { id: "HP2-13", part: "HP2", num: 13, lesson: "Bài 2", q: "Một trong những nội dung giải quyết vấn đề dân tộc theo quan điểm của Lênin là:", options: { A: "Các dân tộc phải phân chia đẳng cấp rõ ràng.", B: "Các dân tộc hoàn toàn bình đẳng.", C: "Các dân tộc phải tự trị ly khai.", D: "Các dân tộc phải có nền văn hoá chung." }, key: "B", note: "Cương lĩnh dân tộc của Lênin: bình đẳng, tự quyết, liên hiệp." },
-      { id: "HP2-14", part: "HP2", num: 14, lesson: "Bài 2", q: "Theo tư tưởng Hồ Chí Minh, nội dung giải quyết vấn đề dân tộc như thế nào?", options: { A: "Phải toàn diện, phong phú, sâu sắc, khoa học và cách mạng.", B: "Phải xây dựng quan hệ tốt đẹp giữa các dân tộc trong đại gia đình các dân tộc Việt Nam.", C: "Phải xây dựng quan hệ tốt đẹp giữa dân tộc Việt Nam với các quốc gia, dân tộc trên thế giới.", A: "Phải bình đẳng, đoàn kết, tôn trọng và giúp đỡ cùng phát triển." }, key: "A", note: "toàn diện, phong phú, sâu sắc, khoa học và cách mạng." },
+      { id: "HP2-14", part: "HP2", num: 14, lesson: "Bài 2", q: "Theo tư tưởng Hồ Chí Minh, nội dung giải quyết vấn đề dân tộc như thế nào?", options: { A: "Phải toàn diện, phong phú, sâu sắc, khoa học và cách mạng.", B: "Phải xây dựng quan hệ tốt đẹp giữa các dân tộc trong đại gia đình các dân tộc Việt Nam.", C: "Phải xây dựng quan hệ tốt đẹp giữa dân tộc Việt Nam với các quốc gia, dân tộc trên thế giới.", D: "Phải bình đẳng, đoàn kết, tôn trọng và giúp đỡ cùng phát triển." }, key: "A", note: "Toàn diện, phong phú, sâu sắc, khoa học và cách mạng." },
       { id: "HP2-15", part: "HP2", num: 15, lesson: "Bài 2", q: "Một trong những đặc trưng của các dân tộc ở Việt Nam là:", options: { A: "Các dân tộc thiểu số ở Việt Nam cư trú du canh, du cư.", B: "Các dân tộc thiểu số ở Việt Nam cư trú tập trung.", C: "Các dân tộc thiểu số ở Việt Nam cư trú ở rừng núi.", D: "Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ." }, key: "D", note: "Cư trú phân tán và xen kẽ." },
       { id: "HP2-16", part: "HP2", num: 16, lesson: "Bài 2", q: "Tôn giáo là một hình thái ý thức xã hội, phản ánh hiện thực khách quan, theo:", options: { A: "Trào lưu của xã hội, phù hợp với tư tưởng, tình cảm, niềm tin của con người.", B: "Quy luật phát triển của đời sống xã hội, được mọi người tin tưởng tham gia.", C: "Quan niệm hoang đường, ảo tưởng, phù hợp với tâm lý, hành vi của con người.", D: "Chuẩn mực đạo đức, truyền thống được con người tiếp nhận, tin theo." }, key: "C", note: "Phản ánh hoang đường, ảo tưởng hiện thực khách quan." },
       { id: "HP2-17", part: "HP2", num: 17, lesson: "Bài 2", q: "Tôn giáo có nguồn gốc từ các yếu tố:", options: { A: "Kinh tế - xã hội, ý thức và hành vi.", B: "Chính trị - xã hội, tinh thần và tâm lý.", C: "Kinh tế - xã hội, nhận thức và tâm lý.", D: "Chính trị - xã hội, kinh tế và tinh thần." }, key: "C", note: "Kinh tế - xã hội, nhận thức và tâm lý." },
       { id: "HP2-18", part: "HP2", num: 18, lesson: "Bài 2", q: "Tôn giáo có những tính chất gì?", options: { A: "Tính lịch sử, tính quần chúng, tính chính trị.", B: "Tính kế thừa, tính phát triển, tính hoàn thiện.", C: "Tính chọn lọc, tính bổ sung, tính phát triển.", D: "Tính kế thừa, tính xây dựng, tính phục vụ." }, key: "A", note: "Tính lịch sử, tính quần chúng, tính chính trị." },
       { id: "HP2-19", part: "HP2", num: 19, lesson: "Bài 2", q: "Theo quan điểm của chủ nghĩa Mác - Lênin, giải quyết vấn đề tôn giáo trong cách mạng xã hội chủ nghĩa phải:", options: { A: "Quán triệt quan điểm tôn trọng luật pháp.", B: "Quán triệt quan điểm lịch sử, cụ thể.", C: "Quán triệt quan điểm tôn trọng quần chúng.", D: "Quán triệt quan điểm tôn trọng giáo lý." }, key: "B", note: "Quan điểm lịch sử, cụ thể." },
       { id: "HP2-20", part: "HP2", num: 20, lesson: "Bài 2", q: "Nội dung cốt lõi của công tác tôn giáo ở Việt Nam là gì?", options: { A: "Vận động quần chúng sống \"kính Chúa yêu nước\".", B: "Vận động quần chúng sống \"phúc âm trong lòng dân tộc\".", C: "Vận động quần chúng sống \"tốt đời, đẹp đạo\".", D: "Vận động quần chúng sống \"từ bi, bác ái\"." }, key: "C", note: "Sống tốt đời, đẹp đạo." },
-
       { id: "HP2-21", part: "HP2", num: 21, lesson: "Bài 3", q: "Bảo vệ môi trường với phương châm lấy những yếu tố nào làm nguyên tắc chủ đạo?", options: { A: "Đẩy mạnh hợp tác quốc tế trong bảo vệ môi trường.", B: "Phát huy năng lực nội sinh.", C: "Tăng cường phát hiện, tố giác hành vi vi phạm.", D: "Phòng ngừa và ngăn chặn." }, key: "D", note: "Phòng ngừa và ngăn chặn." },
-      { id: "HP2-22", part: "HP2", num: 22, lesson: "Bài 3", q: "Vai trò của pháp luật trong công tác bảo vệ môi trường thể hiện ở khía cạnh nào?", options: { A: "Giải quyết các tranh chấp liên quan đến bảo vệ môi trường.", B: "Xác định rõ các mặt khách quan của tội phạm.", C: "Xác định rõ các mặt chủ quan của tội phạm.", D: "Giải quyết những tranh chấp giữa các chủ thể trong bảo vệ môi trường." }, key: "A", note: "các tranh chấp liên quan đến." },
+      { id: "HP2-22", part: "HP2", num: 22, lesson: "Bài 3", q: "Vai trò của pháp luật trong công tác bảo vệ môi trường thể hiện ở khía cạnh nào?", options: { A: "Giải quyết các tranh chấp liên quan đến bảo vệ môi trường.", B: "Xác định rõ các mặt khách quan của tội phạm.", C: "Xác định rõ các mặt chủ quan của tội phạm.", D: "Giải quyết những tranh chấp giữa các chủ thể trong bảo vệ môi trường." }, key: "A", note: "Giải quyết các tranh chấp liên quan đến bảo vệ môi trường." },
       { id: "HP2-23", part: "HP2", num: 23, lesson: "Bài 3", q: "Đâu là một trong những biện pháp xử lý vi phạm trong lĩnh vực bảo vệ môi trường?", options: { A: "Hiến pháp sửa đổi năm 2013.", B: "Pháp lệnh quy định về công tác bảo vệ môi trường.", C: "Xử lý trách nhiệm dân sự trong bảo vệ môi trường.", D: "Các văn bản hướng dẫn của Bộ, cơ quan ngang Bộ." }, key: "C", note: "Trách nhiệm hành chính, dân sự, hình sự." },
       { id: "HP2-24", part: "HP2", num: 24, lesson: "Bài 3", q: "Pháp luật về tổ chức, quản lý các hoạt động bảo vệ môi trường được quy định trong:", options: { A: "Xử lý hình sự.", B: "Nghị định, Nghị quyết, Quyết định của Chính phủ, Thủ tướng Chính phủ.", C: "Xử lý vi phạm hành chính về môi trường.", D: "Xử lý trách nhiệm dân sự trong bảo vệ môi trường." }, key: "B", note: "Văn bản quy phạm quản lý của Chính phủ, Thủ tướng." },
       { id: "HP2-25", part: "HP2", num: 25, lesson: "Bài 3", q: "Tội phạm về môi trường được quy định tại văn bản pháp quy nào?", options: { A: "Hiến pháp sửa đổi năm 2013.", B: "Luật Bảo vệ môi trường năm 2020.", C: "Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017, 2025).", D: "Pháp lệnh quy định về môi trường." }, key: "C", note: "Bộ luật Hình sự." },
@@ -432,7 +416,6 @@
       { id: "HP2-28", part: "HP2", num: 28, lesson: "Bài 3", q: "Hình thức xử lý hành vi vi phạm hành chính về bảo vệ môi trường gồm những hình thức nào?", options: { A: "Phạt tiền, cảnh cáo, tịch thu tang vật, phương tiện vi phạm.", B: "Khiển trách, cảnh cáo, gửi thông báo vi phạm về cơ quan hoặc địa phương.", C: "Phạt tiền và thu giữ tang vật vi phạm.", D: "Cảnh cáo và tịch thu tang vật, phương tiện vi phạm." }, key: "A", note: "Cảnh cáo, phạt tiền, tịch thu tang vật/phương tiện." },
       { id: "HP2-29", part: "HP2", num: 29, lesson: "Bài 3", q: "Nguyên nhân thuộc về phía đối tượng vi phạm pháp luật về bảo vệ môi trường là gì?", options: { A: "Giải quyết \"mâu thuẫn\" giữa phát triển kinh tế và đảm bảo việc làm, an sinh xã hội.", B: "Cơ quan, doanh nghiệp và cá nhân chưa tự giác trong bảo vệ môi trường.", C: "Hệ thống văn bản về bảo vệ môi trường chưa đầy đủ và đồng bộ.", D: "Ý thức coi thường pháp luật, sống thiếu kỷ cương." }, key: "D", note: "Ý thức coi thường pháp luật." },
       { id: "HP2-30", part: "HP2", num: 30, lesson: "Bài 3", q: "Một trong những nội dung phòng, chống vi phạm pháp luật về bảo vệ môi trường là gì?", options: { A: "Xác định rõ các nguyên nhân, điều kiện của vi phạm pháp luật về bảo vệ môi trường.", B: "Tham mưu cho cấp ủy Đảng, chính quyền về bảo vệ môi trường.", C: "Phối hợp với các cơ quan có liên quan thực hiện các hoạt động tuyên truyền.", D: "Giáo dục các đối tượng vi phạm pháp luật về môi trường." }, key: "A", note: "Xác định nguyên nhân, điều kiện vi phạm." },
-
       { id: "HP2-31", part: "HP2", num: 31, lesson: "Bài 4", q: "Bị xử phạt vi phạm vì vượt đèn đỏ khi tham gia giao thông thuộc loại vi phạm nào dưới đây?", options: { A: "Vi phạm dân sự.", B: "Vi phạm hình sự.", C: "Vi phạm hành chính.", D: "Tất cả đáp án đều đúng." }, key: "C", note: "Vi phạm hành chính." },
       { id: "HP2-32", part: "HP2", num: 32, lesson: "Bài 4", q: "Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực giao thông nào?", options: { A: "Giao thông đường thủy.", B: "Giao thông đường bộ.", C: "Giao thông đường bộ và đường sắt.", D: "Đường hàng không." }, key: "B", note: "Giao thông đường bộ." },
       { id: "HP2-33", part: "HP2", num: 33, lesson: "Bài 4", q: "Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực giao thông được ký ban hành ngày, tháng, năm nào?", options: { A: "30-12-2017.", B: "30-12-2018.", C: "26-12-2024.", D: "30-12-2024." }, key: "C", note: "Ban hành ngày 26/12/2024." },
@@ -443,19 +426,17 @@
       { id: "HP2-38", part: "HP2", num: 38, lesson: "Bài 4", q: "Dấu hiệu vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là gì?", options: { A: "Tính trái pháp luật về bảo đảm trật tự, an toàn giao thông.", B: "Tính nguy hiểm cho xã hội.", C: "Tính không có lỗi.", D: "Tính trái pháp luật về bảo đảm trật tự, an toàn giao thông. Tính nguy hiểm cho xã hội." }, key: "D", note: "Vừa trái pháp luật vừa có tính nguy hiểm cho xã hội." },
       { id: "HP2-39", part: "HP2", num: 39, lesson: "Bài 4", q: "Điểm b khoản 8 Điều 7 Nghị định 168/2024/NĐ-CP quy định người tham gia giao thông bị phạt tiền từ 06 đến 08 triệu đồng đối với hành vi nào sau đây?", options: { A: "Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 40 miligam đến 60 miligam/100 mililít máu hoặc vượt quá 0,25 miligam đến 0,5 miligam/1 lít khí thở.", B: "Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 60 miligam đến 80 miligam/100 mililít máu hoặc vượt quá 0,3 miligam đến 0,5 miligam/1 lít khí thở.", C: "Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 25 miligam đến 50 miligam/100 mililít máu hoặc vượt quá 0,2 miligam đến 0,4 miligam/1 lít khí thở.", D: "Điều khiển xe trên đường mà trong máu hoặc hơi thở có nồng độ cồn vượt quá 50 miligam đến 80 miligam/100 mililít máu hoặc vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở." }, key: "D", note: "Nồng độ cồn mức 2 theo NĐ 168/2024/NĐ-CP." },
       { id: "HP2-40", part: "HP2", num: 40, lesson: "Bài 4", q: "Điền từ còn thiếu vào câu sau: \"Bảo đảm trật tự, an toàn giao thông là các hành vi ... khi tham gia giao thông bao gồm việc chấp hành luật giao thông.\"", options: { A: "Văn hoá", B: "Đảm bảo", C: "Văn minh", D: "Ý thức" }, key: "A", note: "Hành vi văn hóa khi tham gia giao thông." },
-
       { id: "HP2-41", part: "HP2", num: 41, lesson: "Bài 5", q: "Hoàn thành câu sau: \"Bảo vệ con người trước hết là ….và tự do của họ.\"", options: { A: "Bảo vệ tính mạng, sức khỏe, danh dự, nhân phẩm", B: "Bảo vệ danh dự, nhân phẩm, tính mạng, sức khỏe", C: "Bảo vệ sức khỏe, danh dự, nhân phẩm", D: "Bảo vệ danh dự, nhân phẩm" }, key: "A", note: "Tính mạng, sức khỏe, danh dự, nhân phẩm." },
       { id: "HP2-42", part: "HP2", num: 42, lesson: "Bài 5", q: "Công cụ hữu hiệu nhất để bảo vệ quyền con người là:", options: { A: "Hệ thống pháp luật.", B: "Chuẩn mực đạo đức.", C: "Hệ thống chính trị.", D: "Phát triển kinh tế." }, key: "A", note: "Hệ thống pháp luật." },
-      { id: "HP2-43", part: "HP2", num: 43, lesson: "Bài 5", q: "Danh dự, nhân phẩm của một con người có từ khi nào?", options: { A: "Từ khi ra đời.", B: "Từ khi trưởng thành.", C: "Khi đã qua đời.", D: "Từ khi đi học." }, key: "B", note: "trưởng thành." },
+      { id: "HP2-43", part: "HP2", num: 43, lesson: "Bài 5", q: "Danh dự, nhân phẩm của một con người có từ khi nào?", options: { A: "Từ khi ra đời.", B: "Từ khi trưởng thành.", C: "Khi đã qua đời.", D: "Từ khi đi học." }, key: "B", note: "Trưởng thành (theo key hiện có của bạn)." },
       { id: "HP2-44", part: "HP2", num: 44, lesson: "Bài 5", q: "Hoàn thành câu sau: \"Các tội xâm phạm danh dự, nhân phẩm của con người là những hành vi có lỗi xâm phạm … và bảo vệ về danh dự, nhân phẩm của người khác.\"", options: { A: "Quyền được tôn trọng", B: "Lợi ích được công nhận", C: "Nghĩa vụ được tôn trọng", D: "Quyền được công nhận" }, key: "A", note: "Quyền được tôn trọng và bảo vệ." },
       { id: "HP2-45", part: "HP2", num: 45, lesson: "Bài 5", q: "Nội dung: \"Mọi người có quyền bất khả xâm phạm về thân thể, được pháp luật bảo hộ về sức khỏe, danh dự và nhân phẩm.\" được quy định trong văn bản pháp lý nào?", options: { A: "Điều 20 Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam năm 2013.", B: "Điều 19 Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam năm 2013.", C: "Điều 20 Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam năm 1999.", D: "Điều 19 Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam năm 1999." }, key: "A", note: "Điều 20 Hiến pháp 2013." },
       { id: "HP2-46", part: "HP2", num: 46, lesson: "Bài 5", q: "Các tội xâm phạm nhân phẩm, danh dự của con người là những hành vi nguy hiểm cho xã hội được quy định trong:", options: { A: "Bộ luật Hình sự.", B: "Bộ luật Dân sự.", C: "Bộ luật Hành chính.", D: "Pháp lệnh Hình sự." }, key: "A", note: "Bộ luật Hình sự." },
-      { id: "HP2-47", part: "HP2", num: 47, lesson: "Bài 5", q: "Xâm phạm tới quyền được tôn trọng và bảo vệ về nhân phẩm và danh dự là lỗi được thực hiện:", options: { A: "Cố ý hoặc vô ý.", B: "Cố ý.", C: "Vô ý nhưng hậu quả nghiêm trọng.", D: "Tất cả đáp án đều đúng." }, key: "A", note: "hoặc." },
+      { id: "HP2-47", part: "HP2", num: 47, lesson: "Bài 5", q: "Xâm phạm tới quyền được tôn trọng và bảo vệ về nhân phẩm và danh dự là lỗi được thực hiện:", options: { A: "Cố ý hoặc vô ý.", B: "Cố ý.", C: "Vô ý nhưng hậu quả nghiêm trọng.", D: "Tất cả đáp án đều đúng." }, key: "A", note: "Cố ý hoặc vô ý." },
       { id: "HP2-48", part: "HP2", num: 48, lesson: "Bài 5", q: "Nhân phẩm của một con người cụ thể được hiểu là:", options: { A: "Phẩm chất, giá trị của con người.", B: "Phẩm chất, trình độ của con người.", C: "Phẩm chất, nhân cách của con người.", D: "Giá trị, năng lực của con người." }, key: "A", note: "Phẩm chất, giá trị của con người." },
       { id: "HP2-49", part: "HP2", num: 49, lesson: "Bài 5", q: "Danh dự là sự coi trọng của dư luận xã hội dựa trên yếu tố gì?", options: { A: "Giá trị tinh thần, đạo đức tốt đẹp của con người.", B: "Giá trị vật chất, đạo đức tốt đẹp của con người.", C: "Giá trị vật chất, tinh thần tốt đẹp của con người.", D: "Tinh thần thượng tôn pháp luật." }, key: "A", note: "Giá trị tinh thần, đạo đức tốt đẹp." },
       { id: "HP2-50", part: "HP2", num: 50, lesson: "Bài 5", q: "Hành vi xâm phạm nhân phẩm, danh dự của con người là:", options: { A: "Làm cho người đó bị xúc phạm, coi thường, khinh rẻ trong gia đình và ngoài xã hội.", B: "Làm cho người đó được coi trọng, tín nhiệm trong gia đình và ngoài xã hội.", C: "Làm cho người đó ít được coi trọng, tín nhiệm trong gia đình và ngoài xã hội.", D: "Làm cho người đó thường chỉ bị xúc phạm, coi thường, khinh rẻ trong cơ quan và ngoài xã hội." }, key: "A", note: "Xúc phạm, coi thường, khinh rẻ." },
-
-      { id: "HP2-51", part: "HP2", num: 51, lesson: "Bài 6", q: "Sự bảo đảm hoạt động trên không gian mạng không gây phương hại đến an ninh quốc gia, trật tự, an toàn xã hội, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân. Câu trên đề cập đến khái niệm về:", options: { A: "An toàn thông tin mạng.", B: "An ninh mạng.", C: "An toàn thông tin.", D: "An ninh quốc gia." }, key: "A", note: "thông tin mạng." },
+      { id: "HP2-51", part: "HP2", num: 51, lesson: "Bài 6", q: "Sự bảo đảm hoạt động trên không gian mạng không gây phương hại đến an ninh quốc gia, trật tự, an toàn xã hội, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân. Câu trên đề cập đến khái niệm về:", options: { A: "An toàn thông tin mạng.", B: "An ninh mạng.", C: "An toàn thông tin.", D: "An ninh quốc gia." }, key: "A", note: "An toàn thông tin mạng." },
       { id: "HP2-52", part: "HP2", num: 52, lesson: "Bài 6", q: "Luật an ninh mạng hiện hành được Quốc hội thông qua vào thời gian nào?", options: { A: "Ngày 12-06-2018.", B: "Ngày 16-02-2018.", C: "Ngày 12-06-2019.", D: "Ngày 16-02-2019." }, key: "A", note: "Thông qua ngày 12/06/2018." },
       { id: "HP2-53", part: "HP2", num: 53, lesson: "Bài 6", q: "Tội phạm công nghệ cao là gì?", options: { A: "Tội phạm quốc tế hoạt động trong phạm vi lãnh thổ Việt Nam, sử dụng công nghệ cao để phạm tội.", B: "Tội phạm đặc biệt nguy hiểm hoạt động trong và ngoài phạm vi lãnh thổ Việt Nam, sử dụng công nghệ cao để phạm tội.", C: "Tội phạm được thực hiện bằng việc cố ý sử dụng tri thức, kỹ năng, công cụ, phương tiện công nghệ thông tin ở trình độ cao.", D: "Tất cả đáp án đều đúng." }, key: "C", note: "Cố ý sử dụng tri thức, kỹ năng, công cụ CNTT trình độ cao." },
       { id: "HP2-54", part: "HP2", num: 54, lesson: "Bài 6", q: "Spam là gì?", options: { A: "Nhắn tin cùng lúc cho nhiều người, gây cảm giác bức xúc cho người nhận tin nhắn.", B: "Gửi tin nhắn liên tục cho một người, gây phiền toái cho người nhận tin nhắn.", C: "Những thông điệp vô nghĩa và gây phiền toái cho người nhận, được gửi đến nhiều người dùng với cùng một nội dung.", D: "Gửi tin nhắn tự động trên nhiều kênh khác nhau." }, key: "C", note: "Thư rác / thông điệp vô nghĩa gửi hàng loạt." },
@@ -464,662 +445,9 @@
       { id: "HP2-57", part: "HP2", num: 57, lesson: "Bài 6", q: "Hành vi lợi dụng mạng xã hội để cung cấp, chia sẽ thông tin giả mạo, thông tin sai sự thật, xuyên tạc, vu khống, xúc phạm uy tín của cơ quan, tổ chức, danh dự, nhân phẩm của cá nhân sẽ bị xử phạt như thế nào?", options: { A: "Cảnh cáo.", B: "Phạt tiền từ 10 - 20 triệu đồng.", C: "Giáo dục, cải tạo không giam giữ và phạt tiền.", D: "Phạt 01 - 03 năm tù và phạt tiền." }, key: "B", note: "Mức phạt hành chính phổ biến (tùy mức độ có thể truy cứu HS)." },
       { id: "HP2-58", part: "HP2", num: 58, lesson: "Bài 6", q: "Phishing là gì?", options: { A: "Hình thức chiếm đoạt tài khoản mạng xã hội.", B: "Hình thức tín dụng đen.", C: "Hình thức chiếm quyền giám sát camera.", D: "Hình thức kinh doanh hàng cấm." }, key: "A", note: "Lừa đảo giả mạo đánh cắp thông tin/tài khoản." },
       { id: "HP2-59", part: "HP2", num: 59, lesson: "Bài 6", q: "Lãnh thổ không gian mạng là:", options: { A: "Lãnh thổ chưa thể xác định.", B: "Một bộ phận hợp thành lãnh thổ quốc gia.", C: "Lãnh thổ đang tranh chấp.", D: "Một bộ phận tách rời với chủ quyền quốc gia." }, key: "B", note: "Một bộ phận hợp thành lãnh thổ quốc gia." },
-      { id: "HP2-60", part: "HP2", num: 60, lesson: "Bài 6", q: "Đâu là biện pháp phòng, chống vi phạm pháp luật trên không gian mạng?", options: { A: "Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.", B: " Tăng cường hướng dẫn sử dụng các trang mạng xã hội.", C: "Hạn chế sử dụng các trang mạng xã hội, xây dựng trang mạng xã hội riêng ở Việt Nam.", D: "Tăng nặng các hình phạt khi có hành vi vi phạm pháp luật trên không gian mạng." }, key: "A", note: "Tuyên truyền, phổ biến, giáo dục pháp luật." },
-
+      { id: "HP2-60", part: "HP2", num: 60, lesson: "Bài 6", q: "Đâu là biện pháp phòng, chống vi phạm pháp luật trên không gian mạng?", options: { A: "Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.", B: "Tăng cường hướng dẫn sử dụng các trang mạng xã hội.", C: "Hạn chế sử dụng các trang mạng xã hội, xây dựng trang mạng xã hội riêng ở Việt Nam.", D: "Tăng nặng các hình phạt khi có hành vi vi phạm pháp luật trên không gian mạng." }, key: "A", note: "Tuyên truyền, phổ biến, giáo dục pháp luật." },
       { id: "HP2-61", part: "HP2", num: 61, lesson: "Bài 7", q: "Nội dung nào không phải là một vấn đề an ninh phi truyền thống?", options: { A: "An ninh nguồn nước.", B: "Tội phạm công nghệ cao.", C: "Khủng bố xuyên quốc gia.", D: "Chiến tranh xâm lược." }, key: "D", note: "Chiến tranh xâm lược là vấn đề an ninh truyền thống." },
       { id: "HP2-62", part: "HP2", num: 62, lesson: "Bài 7", q: "Thách thức an ninh phi truyền thống hàng đầu mà vùng Tây Nam Bộ của Việt Nam đang phải đối diện là:", options: { A: "An ninh mạng.", B: "An ninh năng lượng.", C: "Biến đổi khí hậu và nước biển dâng.", D: "An ninh kinh tế." }, key: "C", note: "Biến đổi khí hậu và nước biển dâng." },
       { id: "HP2-63", part: "HP2", num: 63, lesson: "Bài 7", q: "Hãy chọn cụm từ đúng tương ứng vị trí (1) và (2) để làm rõ khái niệm sau: \"Nội dung của an ninh truyền thống hay an ninh quốc gia chính là ... (1), ... (2), an ninh xã hội.\"", options: { A: "An ninh quốc gia (1); sức mạnh vũ trang (2)", B: "Tiềm lực vũ trang (1); an ninh quốc phòng (2)", C: "An ninh chính trị (1); an ninh quân sự (2)", D: "An ninh quốc phòng (1); thế trận quốc phòng (2)" }, key: "C", note: "An ninh chính trị (1); an ninh quân sự (2)." },
       { id: "HP2-64", part: "HP2", num: 64, lesson: "Bài 7", q: "Một trong giải pháp phòng ngừa, ứng phó với các mối đe doạ từ an ninh phi truyền thống ở Việt Nam hiện nay là:", options: { A: "Phối hợp chặt chẽ chống lực lượng gián điệp từ bên ngoài vào và lực lượng phản động bên trong.", B: "Tổ chức kiểm soát chặt chẽ biên giới quốc gia.", C: "Chủ động, tích cực phòng ngừa, ứng phó với các mối đe doạ an ninh phi truyền thống.", D: "Tổ chức lực lượng quần chúng rộng rãi xây dựng nền quốc phòng toàn dân, an ninh nhân dân." }, key: "C", note: "Chủ động, tích cực phòng ngừa, ứng phó." },
-      { id: "HP2-65", part: "HP2", num: 65, lesson: "Bài 7", q: "Tìm câu trả lời đúng: Thách thức và đe doạ từ an ninh phi truyền thống là gì?", options: { A: "Cản trở quá trình phát triển nền văn hoá tiên tiến đậm đà bản sắc dân tộc.", B: "Làm suy giảm tiềm lực khoa học công nghệ của đất nước.", C: "Làm suy giảm sức mạnh quốc phòng của đất nước.", D: "Làm suy giảm khả năng sẵn sàng chiến đấu của lực lượng vũ trang." }, key: "C", note: "Làm suy giảm sức mạnh quốc phòng, phát triển bền vững." },
-      { id: "HP2-66", part: "HP2", num: 66, lesson: "Bài 7", q: "Một trong những nhiệm vụ trọng tâm được Đảng Cộng sản Việt Nam đề ra trong Đại hội XIII là:", options: { A: "Tập trung xử lý dứt điểm đại dịch Covid-19.", B: "Tập trung khống chế đại dịch Covid-19.", C: "Tập trung kiểm soát đại dịch Covid-19.", D: "Tập trung dập tắt đại dịch Covid-19." }, key: "C", note: "Kiểm soát hiệu quả đại dịch Covid-19." },
-      { id: "HP2-67", part: "HP2", num: 67, lesson: "Bài 7", q: "Điền cụm từ phù hợp vào chỗ trống: \"Nâng cao nhận thức về các mối đe doạ an ninh phi truyền thống đối với an ninh con người, an ninh cộng đồng, … để phòng ngừa, ứng phó đối với các mối đe doạ an ninh phi truyền thống.\"", options: { A: "Hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc", B: "Sức mạnh của lực lượng vũ trang", C: "Sự nghiệp công nghiệp hoá, hiện đại hoá đất nước", D: "An ninh quốc gia và an ninh nhân loại" }, key: "D", note: "An ninh quốc gia và an ninh nhân loại." },
-      { id: "HP2-68", part: "HP2", num: 68, lesson: "Bài 7", q: "Hoàn thiện câu sau: \"... trực thuộc Bộ Công an Việt Nam là cơ quan đầu ngành về công tác bảo đảm an ninh và an toàn mạng, và các biện pháp phòng ngừa, phát hiện, điều tra xử lý tội phạm sử dụng công nghệ cao.\"", options: { A: "Tổng cục Cảnh sát", B: "Tổng cục An ninh", C: "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao", D: "Cục An ninh thông tin và phòng, chống tội phạm sử dụng công nghệ cao" }, key: "C", note: "Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (A05)." },
-      { id: "HP2-69", part: "HP2", num: 69, lesson: "Bài 7", q: "Một trong những giải pháp phòng ngừa, ứng phó đối với các mối đe doạ an ninh phi truyền thống là: \"Mở rộng và ... hợp tác quốc tế về phòng ngừa, kiểm soát và ứng phó với các mối đe doạ an ninh phi truyền thống\". Hãy chọn cụm từ còn thiếu:", options: { A: "Tích cực", B: "Phát triển", C: "Đẩy mạnh", D: "Tăng cường" }, key: "D", note: "Mở rộng và tăng cường hợp tác quốc tế." },
-      { id: "HP2-70", part: "HP2", num: 70, lesson: "Bài 7", q: "Một trong những giải pháp phòng ngừa, ứng phó đối với các mối đe doạ an ninh phi truyền thống là: \"Huy động nguồn lực ... bằng nhiều kênh khác nhau để đầu tư cho hoạt động phòng ngừa, kiểm soát, ứng phó các mối đe doạ an ninh phi truyền thống.\". Hãy chọn cụm từ còn thiếu:", options: { A: "Ngân sách", B: "Tài chính", C: "Tại chỗ", D: "Bên trong" }, key: "B", note: "Huy động nguồn lực tài chính." }
-    ];
-
-    const STORAGE_KEY = "gdqp_an_state_v1";
-
-    const state = {
-      mode: "practice", // practice | exam | lookup
-      filters: { part: "ALL", lesson: "ALL", status: "ALL" },
-      shuffleQuestions: false,
-      shuffleOptions: false,
-      autoGrade: true,
-      currentIndex: 0,
-      answers: {},       // id -> 'A'|'B'|'C'|'D'
-      marked: {},        // id -> boolean
-      revealed: {},      // id -> boolean
-      customKeys: {},    // id -> 'A'|'B'|'C'|'D'
-      optionOrders: {},  // id -> ['A','B','C','D']
-      questionOrder: RAW_QUESTIONS.map(q => q.id),
-      exam: {
-        active: false,
-        questions: [],
-        answers: {},
-        endTime: 0,
-        intervalId: null,
-        submitted: false
-      }
-    };
-
-    function showToast(msg) {
-      const el = document.getElementById("toastBanner");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.answers) state.answers = parsed.answers;
-        if (parsed.marked) state.marked = parsed.marked;
-        if (parsed.customKeys) state.customKeys = parsed.customKeys;
-        if (parsed.filters) state.filters = { ...state.filters, ...parsed.filters };
-        if (typeof parsed.shuffleQuestions === "boolean") state.shuffleQuestions = parsed.shuffleQuestions;
-        if (typeof parsed.shuffleOptions === "boolean") state.shuffleOptions = parsed.shuffleOptions;
-        if (typeof parsed.autoGrade === "boolean") state.autoGrade = parsed.autoGrade;
-      } catch (e) {
-        console.warn("Không thể đọc localStorage:", e);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          answers: state.answers,
-          marked: state.marked,
-          customKeys: state.customKeys,
-          filters: state.filters,
-          shuffleQuestions: state.shuffleQuestions,
-          shuffleOptions: state.shuffleOptions,
-          autoGrade: state.autoGrade
-        }));
-      } catch (e) {
-        console.warn("Không thể lưu localStorage:", e);
-      }
-    }
-
-    function getKey(q) {
-      return state.customKeys[q.id] || q.key;
-    }
-
-    function getStatus(q) {
-      const ans = state.answers[q.id];
-      if (!ans) return "UNANSWERED";
-      if (!state.autoGrade) return "ANSWERED";
-      return ans === getKey(q) ? "CORRECT" : "WRONG";
-    }
-
-    function getOptionOrder(q) {
-      if (!state.shuffleOptions) return ["A", "B", "C", "D"];
-      if (!state.optionOrders[q.id]) {
-        const arr = ["A", "B", "C", "D"];
-        for (let i = arr.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        state.optionOrders[q.id] = arr;
-      }
-      return state.optionOrders[q.id];
-    }
-
-    function rebuildQuestionOrder() {
-      const ids = RAW_QUESTIONS.map(q => q.id);
-      if (state.shuffleQuestions) {
-        for (let i = ids.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [ids[i], ids[j]] = [ids[j], ids[i]];
-        }
-      }
-      state.questionOrder = ids;
-      state.currentIndex = 0;
-    }
-
-    function getFilteredQuestions() {
-      const map = new Map(RAW_QUESTIONS.map(q => [q.id, q]));
-      return state.questionOrder
-        .map(id => map.get(id))
-        .filter(q => {
-          if (!q) return false;
-          if (state.filters.part !== "ALL" && q.part !== state.filters.part) return false;
-          if (state.filters.lesson !== "ALL" && q.lesson !== state.filters.lesson) return false;
-          if (state.filters.status === "MARKED" && !state.marked[q.id]) return false;
-          if (["UNANSWERED", "CORRECT", "WRONG"].includes(state.filters.status)) {
-            if (getStatus(q) !== state.filters.status) return false;
-          }
-          return true;
-        });
-    }
-
-    function populateLessonFilter() {
-      const part = state.filters.part;
-      const select = document.getElementById("filterLesson");
-      const lessons = [...new Set(
-        RAW_QUESTIONS
-          .filter(q => part === "ALL" || q.part === part)
-          .map(q => q.lesson)
-      )];
-      select.innerHTML = `<option value="ALL">Tất cả các bài</option>` +
-        lessons.map(l => `<option value="${l}">${l}</option>`).join("");
-      if (!lessons.includes(state.filters.lesson)) {
-        state.filters.lesson = "ALL";
-      }
-      select.value = state.filters.lesson;
-    }
-
-    function renderStats() {
-      const total = RAW_QUESTIONS.length;
-      let done = 0, correct = 0, wrong = 0, marked = 0;
-      for (const q of RAW_QUESTIONS) {
-        if (state.marked[q.id]) marked++;
-        const ans = state.answers[q.id];
-        if (ans) {
-          done++;
-          if (ans === getKey(q)) correct++;
-          else wrong++;
-        }
-      }
-      const acc = done ? Math.round((correct / done) * 100) : 0;
-      document.getElementById("statDone").textContent = `${done}/${total}`;
-      document.getElementById("statCorrect").textContent = correct;
-      document.getElementById("statWrong").textContent = wrong;
-      document.getElementById("statMarked").textContent = marked;
-      document.getElementById("statAccuracy").textContent = `${acc}% đúng`;
-    }
-
-    function renderJumper(filtered) {
-      const el = document.getElementById("questionJumper");
-      document.getElementById("jumperCount").textContent = `${filtered.length} câu`;
-      if (!filtered.length) {
-        el.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-4">Không có câu hỏi phù hợp.</div>`;
-        return;
-      }
-      el.innerHTML = filtered.map((q, idx) => {
-        const isCurrent = idx === state.currentIndex;
-        const st = getStatus(q);
-        const isMarked = !!state.marked[q.id];
-        let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
-        if (st === "CORRECT") cls = "bg-emerald-600 text-white border-emerald-700";
-        else if (st === "WRONG") cls = "bg-rose-600 text-white border-rose-700";
-        else if (st === "ANSWERED") cls = "bg-sky-600 text-white border-sky-700";
-        if (isMarked) cls += " ring-2 ring-amber-400";
-        if (isCurrent) cls += " outline outline-2 outline-offset-1 outline-slate-900 font-extrabold";
-        return `<button data-jump="${idx}" title="${q.id} - ${q.lesson}" class="h-8 rounded-lg border text-[11px] font-semibold transition ${cls}">${idx + 1}</button>`;
-      }).join("");
-    }
-
-    function renderPractice() {
-      const filtered = getFilteredQuestions();
-      renderJumper(filtered);
-      const card = document.getElementById("practiceCard");
-      if (!filtered.length) {
-        card.innerHTML = `<div class="text-center py-10 text-slate-500">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
-        return;
-      }
-      if (state.currentIndex >= filtered.length) state.currentIndex = 0;
-      const q = filtered[state.currentIndex];
-      const userAns = state.answers[q.id];
-      const key = getKey(q);
-      const showKey = !!state.revealed[q.id] || (state.autoGrade && !!userAns);
-      const order = getOptionOrder(q);
-
-      const optionsHtml = order.map((optKey, i) => {
-        const label = String.fromCharCode(65 + i); // Hiển thị A/B/C/D theo vị trí sau trộn
-        const text = q.options[optKey];
-        const isSelected = userAns === optKey;
-        const isCorrect = optKey === key;
-
-        let cls = "border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50/40";
-        let badge = "bg-slate-100 text-slate-700";
-
-        if (showKey && state.autoGrade) {
-          if (isCorrect) {
-            cls = "border-emerald-600 bg-emerald-50 text-emerald-950";
-            badge = "bg-emerald-600 text-white";
-          } else if (isSelected && !isCorrect) {
-            cls = "border-rose-600 bg-rose-50 text-rose-950";
-            badge = "bg-rose-600 text-white";
-          }
-        } else if (isSelected) {
-          cls = "border-emerald-700 bg-emerald-50";
-          badge = "bg-emerald-700 text-white";
-        }
-
-        return `
-          <button data-opt="${optKey}" class="opt-btn w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
-            <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${badge}">${optKey}</span>
-            <span class="text-sm leading-relaxed">${text}</span>
-          </button>
-        `;
-      }).join("");
-
-      const feedbackHtml = showKey ? `
-        <div class="mt-4 p-4 rounded-xl border ${userAns === key ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-950'}">
-          <div class="font-bold text-sm mb-1">
-            Đáp án chuẩn: <span class="px-2 py-0.5 rounded bg-emerald-700 text-white">${key}</span>
-            ${userAns ? (userAns === key ? '• Bạn trả lời ĐÚNG' : `• Bạn chọn ${userAns} (Chưa đúng)`) : ''}
-            ${state.customKeys[q.id] ? '<span class="ml-2 text-xs font-normal text-sky-700">(Đã chỉnh sửa thủ công)</span>' : ''}
-          </div>
-          <p class="text-xs sm:text-sm opacity-90">${q.note || ''}</p>
-        </div>
-      ` : '';
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">${q.part}</span>
-            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${q.lesson}</span>
-            <span class="text-xs font-semibold text-slate-500">Mã: ${q.id} • Vị trí ${state.currentIndex + 1}/${filtered.length}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btnToggleReveal" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 hover:bg-slate-50">
-              ${state.revealed[q.id] ? 'Ẩn đáp án' : 'Xem đáp án'}
-            </button>
-            <button id="btnToggleMark" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${state.marked[q.id] ? 'border-amber-400 bg-amber-50 text-amber-800' : 'border-slate-300 hover:bg-slate-50'}">
-              ${state.marked[q.id] ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
-            </button>
-          </div>
-        </div>
-
-        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-4">
-          Câu ${q.num}: ${q.q}
-        </h3>
-
-        <div class="space-y-2.5">${optionsHtml}</div>
-        ${feedbackHtml}
-      `;
-
-      card.querySelectorAll(".opt-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const opt = btn.getAttribute("data-opt");
-          state.answers[q.id] = opt;
-          saveState();
-          renderStats();
-          renderPractice();
-        });
-      });
-
-      document.getElementById("btnToggleReveal").addEventListener("click", () => {
-        state.revealed[q.id] = !state.revealed[q.id];
-        renderPractice();
-      });
-
-      document.getElementById("btnToggleMark").addEventListener("click", () => {
-        state.marked[q.id] = !state.marked[q.id];
-        saveState();
-        renderStats();
-        renderPractice();
-      });
-    }
-
-    function startExam() {
-      const pool = getFilteredQuestions();
-      if (!pool.length) {
-        showToast("Không có câu hỏi nào theo bộ lọc hiện tại.");
-        return;
-      }
-      const count = Math.min(parseInt(document.getElementById("examCount").value, 10), pool.length);
-      const minutes = parseInt(document.getElementById("examMinutes").value, 10);
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
-
-      state.exam = {
-        active: true,
-        submitted: false,
-        questions: shuffled,
-        answers: {},
-        endTime: Date.now() + minutes * 60 * 1000,
-        intervalId: null
-      };
-
-      document.getElementById("examSetup").classList.add("hidden");
-      document.getElementById("examResult").classList.add("hidden");
-      document.getElementById("examRunner").classList.remove("hidden");
-
-      renderExamQuestions();
-      updateExamTimer();
-      clearInterval(state.exam.intervalId);
-      state.exam.intervalId = setInterval(updateExamTimer, 1000);
-    }
-
-    function updateExamTimer() {
-      const left = Math.max(0, Math.floor((state.exam.endTime - Date.now()) / 1000));
-      const m = String(Math.floor(left / 60)).padStart(2, "0");
-      const s = String(left % 60).padStart(2, "0");
-      document.getElementById("examTimer").textContent = `${m}:${s}`;
-      if (left <= 0 && state.exam.active && !state.exam.submitted) {
-        submitExam();
-      }
-    }
-
-    function renderExamQuestions() {
-      const container = document.getElementById("examQuestionsList");
-      const total = state.exam.questions.length;
-      const answeredCount = Object.keys(state.exam.answers).length;
-      document.getElementById("examProgressText").textContent = `Đã làm ${answeredCount} / ${total} câu`;
-
-      container.innerHTML = state.exam.questions.map((q, idx) => {
-        const chosen = state.exam.answers[q.id];
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500 mb-1">Câu ${idx + 1} • ${q.part} - ${q.lesson} (${q.id})</div>
-            <div class="font-semibold text-slate-900 mb-3">${q.q}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${["A", "B", "C", "D"].map(opt => `
-                <button data-qid="${q.id}" data-opt="${opt}" class="exam-opt text-left p-2.5 rounded-xl border text-sm transition ${chosen === opt ? 'border-emerald-700 bg-emerald-50 font-semibold' : 'border-slate-200 hover:bg-slate-50'}">
-                  <span class="font-bold mr-1.5">${opt}.</span>${q.options[opt]}
-                </button>
-              `).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll(".exam-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (state.exam.submitted) return;
-          const qid = btn.getAttribute("data-qid");
-          const opt = btn.getAttribute("data-opt");
-          state.exam.answers[qid] = opt;
-          // Đồng bộ vào tiến độ luyện tập
-          state.answers[qid] = opt;
-          saveState();
-          renderStats();
-          renderExamQuestions();
-        });
-      });
-    }
-
-    function submitExam() {
-      clearInterval(state.exam.intervalId);
-      state.exam.submitted = true;
-      state.exam.active = false;
-
-      const qs = state.exam.questions;
-      let correct = 0;
-      const wrongList = [];
-      for (const q of qs) {
-        const ans = state.exam.answers[q.id];
-        const key = getKey(q);
-        if (ans === key) correct++;
-        else wrongList.push({ q, ans, key });
-      }
-      const score = ((correct / qs.length) * 10).toFixed(2);
-
-      document.getElementById("examRunner").classList.add("hidden");
-      const resEl = document.getElementById("examResult");
-      resEl.classList.remove("hidden");
-      resEl.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h3 class="text-xl font-extrabold text-slate-900">Kết quả bài thi thử</h3>
-            <p class="text-sm text-slate-500">Đúng ${correct} / ${qs.length} câu • Điểm: <span class="font-bold text-emerald-700">${score}/10</span></p>
-          </div>
-          <button id="btnRetryExam" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800">
-            Làm đề mới
-          </button>
-        </div>
-        <div class="space-y-2.5 max-h-96 overflow-y-auto custom-scroll pr-1">
-          <h4 class="text-sm font-bold text-rose-700">Danh sách câu sai / chưa làm (${wrongList.length})</h4>
-          ${wrongList.length ? wrongList.map(item => `
-            <div class="p-3 rounded-xl border border-rose-200 bg-rose-50/60 text-sm">
-              <div class="font-semibold text-slate-900">${item.q.id} (${item.q.lesson}): ${item.q.q}</div>
-              <div class="text-xs mt-1">Bạn chọn: <b>${item.ans || "Chưa chọn"}</b> • Đáp án chuẩn: <b class="text-emerald-700">${item.key}</b></div>
-            </div>
-          `).join("") : '<div class="text-sm text-emerald-700">Tuyệt vời! Bạn trả lời đúng toàn bộ.</div>'}
-        </div>
-      `;
-      document.getElementById("btnRetryExam").addEventListener("click", () => {
-        resEl.classList.add("hidden");
-        document.getElementById("examSetup").classList.remove("hidden");
-      });
-    }
-
-    function renderLookup() {
-      const kw = (document.getElementById("lookupSearch").value || "").trim().toLowerCase();
-      const base = getFilteredQuestions();
-      const list = base.filter(q => {
-        if (!kw) return true;
-        const hay = `${q.id} ${q.lesson} ${q.q} ${Object.values(q.options).join(" ")}`.toLowerCase();
-        return hay.includes(kw);
-      });
-
-      const el = document.getElementById("lookupList");
-      el.innerHTML = list.slice(0, 150).map(q => {
-        const key = getKey(q);
-        const isMarked = !!state.marked[q.id];
-        return `
-          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">${q.id}</span>
-                <span class="text-slate-500">${q.lesson}</span>
-                <span class="font-semibold text-slate-700">Đáp án: <b class="text-emerald-700">${key}</b></span>
-              </div>
-              <div class="text-sm font-medium text-slate-900">${q.q}</div>
-              <div class="text-xs text-emerald-800">${key}. ${q.options[key]}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <select data-keyid="${q.id}" class="key-select rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold">
-                ${["A", "B", "C", "D"].map(o => `<option value="${o}" ${key === o ? "selected" : ""}>Key ${o}</option>`).join("")}
-              </select>
-              <button data-markid="${q.id}" class="lookup-mark px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${isMarked ? 'border-amber-400 bg-amber-50 text-amber-800' : 'border-slate-300'}">
-                ${isMarked ? '★' : '☆'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      el.querySelectorAll(".key-select").forEach(sel => {
-        sel.addEventListener("change", () => {
-          const id = sel.getAttribute("data-keyid");
-          state.customKeys[id] = sel.value;
-          saveState();
-          renderStats();
-          showToast(`Đã cập nhật key ${id} = ${sel.value}`);
-        });
-      });
-
-      el.querySelectorAll(".lookup-mark").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-markid");
-          state.marked[id] = !state.marked[id];
-          saveState();
-          renderStats();
-          renderLookup();
-        });
-      });
-    }
-
-    function setMode(mode) {
-      state.mode = mode;
-      document.querySelectorAll(".mode-btn").forEach(b => {
-        const active = b.getAttribute("data-mode") === mode;
-        b.className = `mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
-          active ? "bg-emerald-700 text-white" : "text-slate-600 hover:text-slate-900"
-        }`;
-      });
-      document.getElementById("practiceView").classList.toggle("hidden", mode !== "practice");
-      document.getElementById("examView").classList.toggle("hidden", mode !== "exam");
-      document.getElementById("lookupView").classList.toggle("hidden", mode !== "lookup");
-
-      if (mode === "practice") renderPractice();
-      if (mode === "lookup") renderLookup();
-    }
-
-    function bindEvents() {
-      document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
-      });
-
-      document.getElementById("filterPart").addEventListener("change", e => {
-        state.filters.part = e.target.value;
-        state.currentIndex = 0;
-        populateLessonFilter();
-        saveState();
-        renderAllViews();
-      });
-
-      document.getElementById("filterLesson").addEventListener("change", e => {
-        state.filters.lesson = e.target.value;
-        state.currentIndex = 0;
-        saveState();
-        renderAllViews();
-      });
-
-      document.getElementById("filterStatus").addEventListener("change", e => {
-        state.filters.status = e.target.value;
-        state.currentIndex = 0;
-        saveState();
-        renderAllViews();
-      });
-
-      document.getElementById("optShuffleQuestions").addEventListener("change", e => {
-        state.shuffleQuestions = e.target.checked;
-        rebuildQuestionOrder();
-        saveState();
-        renderAllViews();
-      });
-
-      document.getElementById("optShuffleOptions").addEventListener("change", e => {
-        state.shuffleOptions = e.target.checked;
-        state.optionOrders = {};
-        saveState();
-        renderPractice();
-      });
-
-      document.getElementById("optAutoGrade").addEventListener("change", e => {
-        state.autoGrade = e.target.checked;
-        saveState();
-        renderPractice();
-      });
-
-      document.getElementById("questionJumper").addEventListener("click", e => {
-        const btn = e.target.closest("[data-jump]");
-        if (!btn) return;
-        state.currentIndex = parseInt(btn.getAttribute("data-jump"), 10);
-        setMode("practice");
-      });
-
-      document.getElementById("btnPrevQ").addEventListener("click", () => {
-        const len = getFilteredQuestions().length;
-        if (!len) return;
-        state.currentIndex = (state.currentIndex - 1 + len) % len;
-        renderPractice();
-      });
-
-      document.getElementById("btnNextQ").addEventListener("click", () => {
-        const len = getFilteredQuestions().length;
-        if (!len) return;
-        state.currentIndex = (state.currentIndex + 1) % len;
-        renderPractice();
-      });
-
-      document.getElementById("btnStartExam").addEventListener("click", startExam);
-      document.getElementById("btnSubmitExam").addEventListener("click", submitExam);
-      document.getElementById("lookupSearch").addEventListener("input", renderLookup);
-
-      document.getElementById("btnClearCustomKeys").addEventListener("click", () => {
-        state.customKeys = {};
-        saveState();
-        renderStats();
-        renderLookup();
-        showToast("Đã khôi phục key mặc định.");
-      });
-
-      document.getElementById("btnExportJson").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({
-          answers: state.answers,
-          marked: state.marked,
-          customKeys: state.customKeys
-        }, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "gdqp-an-tien-do.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Đã xuất file JSON tiến độ.");
-      });
-
-      document.getElementById("inputImportJson").addEventListener("change", e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const data = JSON.parse(reader.result);
-            if (data.answers) state.answers = data.answers;
-            if (data.marked) state.marked = data.marked;
-            if (data.customKeys) state.customKeys = data.customKeys;
-            saveState();
-            renderStats();
-            renderAllViews();
-            showToast("Đã nhập tiến độ từ JSON.");
-          } catch {
-            showToast("File JSON không hợp lệ.");
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = "";
-      });
-
-      document.getElementById("btnResetProgress").addEventListener("click", () => {
-        state.answers = {};
-        state.marked = {};
-        state.revealed = {};
-        state.currentIndex = 0;
-        saveState();
-        renderStats();
-        renderAllViews();
-        showToast("Đã xóa tiến độ làm bài.");
-      });
-
-      // Phím tắt
-      document.addEventListener("keydown", e => {
-        if (state.mode !== "practice") return;
-        if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
-        const filtered = getFilteredQuestions();
-        if (!filtered.length) return;
-        const q = filtered[state.currentIndex];
-        const mapKey = { "1": "A", "2": "B", "3": "C", "4": "D", "a": "A", "b": "B", "c": "C", "d": "D" };
-        const k = e.key.toLowerCase();
-        if (mapKey[k]) {
-          state.answers[q.id] = mapKey[k];
-          saveState();
-          renderStats();
-          renderPractice();
-        } else if (e.key === "ArrowRight") {
-          document.getElementById("btnNextQ").click();
-        } else if (e.key === "ArrowLeft") {
-          document.getElementById("btnPrevQ").click();
-        }
-      });
-    }
-
-    function renderAllViews() {
-      const filtered = getFilteredQuestions();
-      renderJumper(filtered);
-      if (state.mode === "practice") renderPractice();
-      if (state.mode === "lookup") renderLookup();
-    }
-
-    // Khởi tạo
-    loadState();
-    document.getElementById("filterPart").value = state.filters.part;
-    document.getElementById("optShuffleQuestions").checked = state.shuffleQuestions;
-    document.getElementById("optShuffleOptions").checked = state.shuffleOptions;
-    document.getElementById("optAutoGrade").checked = state.autoGrade;
-    populateLessonFilter();
-    rebuildQuestionOrder();
-    bindEvents();
-    renderStats();
-    renderPractice();
-  </script>
-</body>
-</html>
+      { id: "HP2-65", part: "HP2", num: 65, lesson: "Bài 7", q: "Tìm câu trả lời đúng: Thách thức và đe doạ từ an ninh phi truyền thống là gì?", options: { A: "Cản trở quá trình phát triển nền văn hoá tiên tiến đậm đà bản sắc dân tộc.", B:
